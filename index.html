@@ -180,6 +180,30 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 .lb.show{display:grid}
 .lb img{max-height:86vh;border-radius:6px}
 .lb p{color:#cfdbe5;font-size:15px;text-align:center;margin-top:10px}
+.places{background:#0b1621}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button{font:600 15px "PT Sans",sans-serif;min-height:40px;padding:8px 14px;border-radius:30px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chips button i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.chips button[aria-pressed=true]{background:#fff;color:#070d14;border-color:#fff}
+.pgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,36px);align-items:start}
+.pm{position:relative;top:0}
+.pmk{cursor:pointer;transition:opacity .3s}
+.pmk circle{stroke:#070d14;stroke-width:1.2}
+.pmk.off{opacity:0;pointer-events:none}
+.pmk.on circle{stroke:#fff;stroke-width:2}
+.pmk:focus{outline:none}.pmk:focus-visible circle{stroke:#fff;stroke-width:2.5}
+.pcard{background:#0f1c29;border:1.5px solid #1d3044;border-radius:10px;padding:18px;margin-bottom:14px;min-height:150px}
+.pcard .c{font-size:14px;font-weight:700}
+.pcard h3{margin:4px 0 8px}
+.pcard p{font-size:16px;margin:0 0 8px}
+.plist{list-style:none;margin:0;padding:0;max-height:360px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#2a4258 transparent;border-top:1px solid var(--line)}
+.plist li{border-bottom:1px solid var(--line)}
+.plist li[hidden]{display:none}
+.plist button{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:center;width:100%;padding:10px 4px;min-height:44px;cursor:pointer;font-size:15px}
+.plist button:hover,.plist button:focus-visible{color:var(--gold)}
+.plist button i{width:9px;height:9px;border-radius:50%;flex:none}
+.plist button.on{color:var(--gold);font-weight:700}
+@media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.cue{display:none}.rgrid{grid-template-columns:minmax(0,1fr)}.mapbox{position:relative;top:0}}
 @media(max-width:720px){.sec .wrap,.sec:nth-of-type(even) .wrap{grid-template-columns:minmax(0,1fr)}.sec:nth-of-type(even) figure{order:0}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero:before,.lbx,.cue i{animation:none}.lbx{height:5vh}.hero h1 .w,.hero .fade{animation:none;opacity:1;transform:none;filter:none}html{scroll-behavior:auto}.stop,.player,#trav,.sec figure img{transition:none}.hero>img,.mk.on circle{animation:none}}
@@ -212,7 +236,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 </section>
 
 <nav aria-label="Разделы"><div class="wrap" id="nav">
-<a href="#geo">География</a><a href="#res">Ресурсы</a><a href="#pop">Население</a><a href="#eco">Экономика</a><a href="#hist">История</a><a href="#time">Лента времени</a><a href="#cult">Культура</a><a href="#rel">Религия</a><a href="#people">Известные жители</a><a href="#tour">Туризм</a><a href="#route" class="rt">Маршрут «Каменный щит Руси»</a><a href="#quiz">Тест</a><a href="#src">Источники</a>
+<a href="#geo">География</a><a href="#res">Ресурсы</a><a href="#pop">Население</a><a href="#eco">Экономика</a><a href="#hist">История</a><a href="#time">Лента времени</a><a href="#cult">Культура</a><a href="#rel">Религия</a><a href="#people">Известные жители</a><a href="#tour">Туризм</a><a href="#places">Карта мест</a><a href="#route" class="rt">Маршрут «Каменный щит Руси»</a><a href="#quiz">Тест</a><a href="#src">Источники</a>
 </div></nav>
 
 <main>
@@ -374,6 +398,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 </ul>
 <p class="more">Подробнее: <a href="https://lentravel.ru/">Туристический портал области</a><a href="https://ru.wikipedia.org/wiki/Монрепо">Монрепо</a><a href="https://ru.wikipedia.org/wiki/Тосненский_водопад">Тосненский водопад</a></p>
 </div></div></section>
+
+<section class="places band" id="places"><div class="wrap">
+<h2>Карта мест</h2>
+<p class="lead" style="margin:14px 0 18px;max-width:760px">Все места из путеводителя на одной карте. Выберите тему и нажмите на точку, чтобы узнать о месте.</p>
+<div class="chips" id="chips" role="group" aria-label="Темы"><button type="button" data-f="all" aria-pressed="true">Все места</button><button type="button" data-f="rel" aria-pressed="false"><i style="background:#e8b44a"></i>Святыни</button><button type="button" data-f="cult" aria-pressed="false"><i style="background:#ff6b9a"></i>Дворцы и музеи</button><button type="button" data-f="nat" aria-pressed="false"><i style="background:#4cc38a"></i>Природа</button><button type="button" data-f="mem" aria-pressed="false"><i style="background:#ff4452"></i>Память</button><button type="button" data-f="eco" aria-pressed="false"><i style="background:#5fb3ff"></i>Экономика</button></div>
+<div class="pgrid">
+<div class="mapbox pm"><svg id="pmap" viewBox="0 0 470.0 355.0" role="img" aria-label="Карта достопримечательностей Ленинградской области"><g id="pbase"></g><g id="pmk"></g></svg></div>
+<div class="pinfo">
+<div class="pcard" id="pcard" aria-live="polite"></div>
+<ol class="plist" id="plist"><li data-cat="rel" data-catn="Святыни" data-col="#e8b44a" data-lat="60.807" data-lon="33.727" data-name="Александро-Свирский монастырь" data-d="Основан в XV веке преподобным Александром Свирским. Мощи святого хранятся в Свято-Троицком соборе; один из крупнейших монастырей Северо-Запада." data-w="Александро-Свирский_монастырь"><button type="button"><i style="background:#e8b44a"></i>Александро-Свирский монастырь</button></li><li data-cat="rel" data-catn="Святыни" data-col="#e8b44a" data-lat="59.64" data-lon="33.5" data-name="Тихвинский Успенский монастырь" data-d="Хранит чудотворную Тихвинскую икону Божией Матери, вернувшуюся в Россию в 2004 году. Успенский собор XVI века." data-w="Тихвинский_Богородичный_Успенский_монастырь"><button type="button"><i style="background:#e8b44a"></i>Тихвинский Успенский монастырь</button></li><li data-cat="rel" data-catn="Святыни" data-col="#e8b44a" data-lat="60.858" data-lon="30.613" data-name="Коневский монастырь" data-d="Монастырь на острове Коневец в Ладоге, основан в 1393 году преподобным Арсением Коневским." data-w="Коневский_Рождество-Богородичный_монастырь"><button type="button"><i style="background:#e8b44a"></i>Коневский монастырь</button></li><li data-cat="rel" data-catn="Святыни" data-col="#e8b44a" data-lat="60.533" data-lon="33.083" data-name="Введено-Оятский монастырь" data-d="Женский монастырь на реке Оять, основанный на месте погребения родителей Александра Свирского." data-w="Введено-Оятский_монастырь"><button type="button"><i style="background:#e8b44a"></i>Введено-Оятский монастырь</button></li><li data-cat="rel" data-catn="Святыни" data-col="#e8b44a" data-lat="60.014" data-lon="32.318" data-name="Староладожский Никольский монастырь" data-d="Один из древнейших монастырей Приладожья на берегу Волхова." data-w="Староладожский_Никольский_монастырь"><button type="button"><i style="background:#e8b44a"></i>Староладожский Никольский монастырь</button></li><li data-cat="cult" data-catn="Дворцы и музеи" data-col="#ff6b9a" data-lat="59.564" data-lon="30.108" data-name="Гатчинский дворец" data-d="Резиденция императора Павла I, памятник ЮНЕСКО. Пейзажный парк с озёрами и Приоратский дворец." data-w="Большой_Гатчинский_дворец"><button type="button"><i style="background:#ff6b9a"></i>Гатчинский дворец</button></li><li data-cat="cult" data-catn="Дворцы и музеи" data-col="#ff6b9a" data-lat="60.017" data-lon="30.66" data-name="Усадьба Приютино" data-d="Усадьба президента Академии художеств А. Н. Оленина; здесь бывали Пушкин, Крылов, Брюллов." data-w="Приютино"><button type="button"><i style="background:#ff6b9a"></i>Усадьба Приютино</button></li><li data-cat="cult" data-catn="Дворцы и музеи" data-col="#ff6b9a" data-lat="59.324" data-lon="29.945" data-name="Рождествено" data-d="Музей-усадьба Владимира Набокова на высоком берегу Оредежа." data-w="Рождествено_(Гатчинский_район)"><button type="button"><i style="background:#ff6b9a"></i>Рождествено</button></li><li data-cat="cult" data-catn="Дворцы и музеи" data-col="#ff6b9a" data-lat="59.378" data-lon="29.973" data-name="Выра" data-d="«Дом станционного смотрителя»: первый в России музей литературного героя, по повести Пушкина." data-w="Дом_станционного_смотрителя"><button type="button"><i style="background:#ff6b9a"></i>Выра</button></li><li data-cat="cult" data-catn="Дворцы и музеи" data-col="#ff6b9a" data-lat="59.43" data-lon="30.13" data-name="Кобрино" data-d="Домик няни Пушкина Арины Родионовны, жившей здесь с семьёй." data-w="Домик_Арины_Родионовны"><button type="button"><i style="background:#ff6b9a"></i>Кобрино</button></li><li data-cat="cult" data-catn="Дворцы и музеи" data-col="#ff6b9a" data-lat="59.342" data-lon="29.593" data-name="Извара" data-d="Музей-усадьба Николая Рериха, где художник провёл детство и вёл первые раскопки." data-w="Музей-усадьба_Н._К._Рериха_в_Изваре"><button type="button"><i style="background:#ff6b9a"></i>Извара</button></li><li data-cat="cult" data-catn="Дворцы и музеи" data-col="#ff6b9a" data-lat="59.65" data-lon="33.53" data-name="Дом-музей Римского-Корсакова" data-d="Дом в Тихвине, где в 1844 году родился композитор." data-w="Дом-музей_Н._А._Римского-Корсакова"><button type="button"><i style="background:#ff6b9a"></i>Дом-музей Римского-Корсакова</button></li><li data-cat="cult" data-catn="Дворцы и музеи" data-col="#ff6b9a" data-lat="60.728" data-lon="28.733" data-name="Парк Монрепо" data-d="Скальный пейзажный парк XVIII–XIX веков на берегу Защитной бухты в Выборге." data-w="Монрепо"><button type="button"><i style="background:#ff6b9a"></i>Парк Монрепо</button></li><li data-cat="nat" data-catn="Природа" data-col="#4cc38a" data-lat="59.667" data-lon="30.796" data-name="Саблинские пещеры и Тосненский водопад" data-d="Подземные выработки XIX века, где зимуют летучие мыши, и самый широкий водопад области." data-w="Саблинские_пещеры"><button type="button"><i style="background:#4cc38a"></i>Саблинские пещеры и Тосненский водопад</button></li><li data-cat="nat" data-catn="Природа" data-col="#4cc38a" data-lat="60.75" data-lon="32.95" data-name="Нижне-Свирский заповедник" data-d="Единственный заповедник области: леса и болота вдоль Свири, место гнездования птиц." data-w="Нижне-Свирский_заповедник"><button type="button"><i style="background:#4cc38a"></i>Нижне-Свирский заповедник</button></li><li data-cat="nat" data-catn="Природа" data-col="#4cc38a" data-lat="60.15" data-lon="34.45" data-name="Вепсский лес" data-d="Природный парк на Вепсовской возвышенности, родина вепсов; здесь находится высшая точка области." data-w="Вепсский_лес"><button type="button"><i style="background:#4cc38a"></i>Вепсский лес</button></li><li data-cat="nat" data-catn="Природа" data-col="#4cc38a" data-lat="59.7" data-lon="28.12" data-name="Кургальский полуостров" data-d="Дюны, болота и лежбища серого тюленя на берегу Финского залива." data-w="Кургальский_заказник"><button type="button"><i style="background:#4cc38a"></i>Кургальский полуостров</button></li><li data-cat="nat" data-catn="Природа" data-col="#4cc38a" data-lat="60.239" data-lon="29.548" data-name="Линдуловская роща" data-d="Старейшая в России рукотворная лиственничная роща, заложенная в 1738 году для корабельного леса флота." data-w="Линдуловская_роща"><button type="button"><i style="background:#4cc38a"></i>Линдуловская роща</button></li><li data-cat="mem" data-catn="Память" data-col="#ff4452" data-lat="60.124" data-lon="31.079" data-name="Осиновецкий маяк" data-d="Начало Дороги жизни через Ладогу, по которой снабжали блокадный Ленинград." data-w="Осиновецкий_маяк"><button type="button"><i style="background:#ff4452"></i>Осиновецкий маяк</button></li><li data-cat="mem" data-catn="Память" data-col="#ff4452" data-lat="60.07" data-lon="31.035" data-name="«Разорванное кольцо»" data-d="Мемориал на Дороге жизни в Коккорево, символ прорванной блокады." data-w="Разорванное_кольцо"><button type="button"><i style="background:#ff4452"></i>«Разорванное кольцо»</button></li><li data-cat="mem" data-catn="Память" data-col="#ff4452" data-lat="59.873" data-lon="30.999" data-name="Музей-панорама «Прорыв»" data-d="Музей в Кировске о прорыве блокады в январе 1943 года." data-w="Прорыв_(музей-панорама)"><button type="button"><i style="background:#ff4452"></i>Музей-панорама «Прорыв»</button></li><li data-cat="mem" data-catn="Память" data-col="#ff4452" data-lat="59.858" data-lon="31.12" data-name="Синявинские высоты" data-d="Мемориал на месте тяжёлых боёв 1941–1943 годов за прорыв блокады." data-w="Синявинские_высоты"><button type="button"><i style="background:#ff4452"></i>Синявинские высоты</button></li><li data-cat="eco" data-catn="Экономика" data-col="#5fb3ff" data-lat="59.68" data-lon="28.4" data-name="Порт Усть-Луга" data-d="Крупнейший порт Балтийского моря по грузообороту." data-w="Усть-Луга_(порт)"><button type="button"><i style="background:#5fb3ff"></i>Порт Усть-Луга</button></li><li data-cat="eco" data-catn="Экономика" data-col="#5fb3ff" data-lat="59.85" data-lon="29.04" data-name="Ленинградская АЭС" data-d="Атомная станция в Сосновом Бору, одна из крупнейших в России." data-w="Ленинградская_АЭС"><button type="button"><i style="background:#5fb3ff"></i>Ленинградская АЭС</button></li><li data-cat="eco" data-catn="Экономика" data-col="#5fb3ff" data-lat="59.447" data-lon="32.02" data-name="Кириши" data-d="Город нефтепереработчиков: один из крупнейших НПЗ страны." data-w="Кириши"><button type="button"><i style="background:#5fb3ff"></i>Кириши</button></li><li data-cat="eco" data-catn="Экономика" data-col="#5fb3ff" data-lat="59.915" data-lon="32.34" data-name="Волховская ГЭС" data-d="Первая крупная ГЭС СССР, пущена в 1926 году по плану ГОЭЛРО." data-w="Волховская_ГЭС"><button type="button"><i style="background:#5fb3ff"></i>Волховская ГЭС</button></li><li data-cat="eco" data-catn="Экономика" data-col="#5fb3ff" data-lat="60.36" data-lon="28.61" data-name="Порт Приморск" data-d="Нефтяной порт на северном берегу Финского залива." data-w="Приморск_(порт)"><button type="button"><i style="background:#5fb3ff"></i>Порт Приморск</button></li></ol>
+</div>
+</div>
+</div></section>
 
 <section class="route band" id="route"><div class="wrap">
 <div class="intro">
@@ -575,6 +612,29 @@ const links=[...document.querySelectorAll('#nav a')];
 if('IntersectionObserver' in window){
   const io2=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})})}})},{rootMargin:'-45% 0px -50% 0px'});
   secs.forEach(s=>io2.observe(s));
+}
+{
+const pm=document.getElementById('pmap'),src=document.getElementById('map'),base=document.getElementById('pbase'),pg=document.getElementById('pmk');
+[...src.children].slice(0,6).forEach(n=>{if(n.tagName!=='path'&&n.tagName!=='rect'&&n.tagName!=='text')return;base.appendChild(n.cloneNode(true))});
+[...src.querySelectorAll('text.wl')].forEach(n=>base.appendChild(n.cloneNode(true)));
+const items=[...document.querySelectorAll('#plist li')],card=document.getElementById('pcard');
+let filt='all',sel=-1;
+const mks2=items.map((li,i)=>{const p=P(+li.dataset.lon,+li.dataset.lat);const m=document.createElementNS(NS,'g');m.setAttribute('class','pmk');m.setAttribute('tabindex','0');m.setAttribute('role','button');m.setAttribute('aria-label',li.dataset.name);
+ m.innerHTML='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5" fill="'+li.dataset.col+'"/>';const tt=document.createElementNS(NS,'title');tt.textContent=li.dataset.name;m.appendChild(tt);
+ m.addEventListener('click',()=>pick(i));m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(i)}});
+ li.querySelector('button').addEventListener('click',()=>pick(i));pg.appendChild(m);return m});
+function pick(i){sel=i;const li=items[i];card.innerHTML='';
+ const c=document.createElement('div');c.className='c';c.style.color=li.dataset.col;c.textContent=li.dataset.catn;
+ const h=document.createElement('h3');h.textContent=li.dataset.name;const p=document.createElement('p');p.textContent=li.dataset.d;
+ const a=document.createElement('a');a.href='https://ru.wikipedia.org/wiki/'+li.dataset.w;a.textContent='Подробнее в Википедии';
+ card.append(c,h,p,a);mks2.forEach((m,j)=>m.classList.toggle('on',j===i));pg.appendChild(mks2[i]);
+ items.forEach((x,j)=>x.querySelector('button').classList.toggle('on',j===i))}
+function filter(f){filt=f;document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+ items.forEach((li,i)=>{const on=f==='all'||li.dataset.cat===f;li.hidden=!on;mks2[i].classList.toggle('off',!on)});
+ if(sel<0||items[sel].hidden){const k=items.findIndex(x=>!x.hidden);if(k>=0)pick(k)}}
+document.querySelectorAll('#chips button').forEach(b=>b.addEventListener('click',()=>filter(b.dataset.f)));
+[['Выборг',60.71,28.75],['Приозерск',61.04,30.13],['Санкт-Петербург',59.94,30.31],['Гатчина',59.57,30.12],['Кингисепп',59.37,28.61],['Кириши',59.45,32.02],['Тихвин',59.64,33.51],['Лодейное Поле',60.73,33.55],['Бокситогорск',59.47,33.85],['Луга',58.74,29.85]].forEach(([n,la,lo])=>{const p=P(lo,la);const c=document.createElementNS(NS,'circle');c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r','1.6');c.setAttribute('fill','#93a4b3');const tx=document.createElementNS(NS,'text');tx.setAttribute('class','ml');tx.setAttribute('x',p[0]+3);tx.setAttribute('y',p[1]+7);tx.style.fill='#93a4b3';tx.style.fontSize='6px';tx.textContent=n;base.append(c,tx)});
+filter('all');
 }
 const prog=document.getElementById('prog');
 const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
