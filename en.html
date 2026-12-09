@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Land of Three Waters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE cinematic documentary about a thousand years of the north-west frontier
+   IDEA a film: opening titles over a slow aerial shot, chapters as scenes, the route as a night campaign map
+   PICTURE full-screen hero with Ken Burns, grain and letterbox; parallax scene photos; glowing gold route drawing itself on a dark map
+   COLOUR one night palette: ink #070d14, steel #0f1c29, fortress red #d4232f, torch gold #e8b44a, fog white #e9eef2
+   TYPE Prata display + PT Sans text
+   LAYOUT hero a full screen; chapters photo|text alternating at full width; route = sticky map beside stop list; stacks below 720px */
+:root{color-scheme:dark;--bg:#070d14;--ink:#e9eef2;--mut:#93a4b3;--blue:#0f1c29;--blue2:#0b1620;--red:#ff4452;--line:#22364a;--land:#121d28;--lo:#1b2e3f;--water:#060f18;--card:#0f1c29;--gold:#e8b44a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "PT Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Prata,Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px)}
+h3{font-size:24px}
+p{margin:0 0 .9em}
+a{color:var(--red)}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;color:#fff;background:#000;overflow:hidden;padding-bottom:clamp(70px,10vh,120px)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(0,0,0,.7)),linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,rgba(7,13,20,.95))}
+.hero:before{content:"";position:absolute;inset:-10%;z-index:2;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .5s steps(4) 6}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+.lbx{position:absolute;left:0;right:0;height:5vh;background:#000;z-index:3;animation:lbx 2.2s cubic-bezier(.7,0,.2,1) .3s both}
+.lbx.t{top:0}.lbx.b{bottom:0}
+@keyframes lbx{from{height:50vh}to{height:5vh}}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(8px);animation:wd 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes wd{to{opacity:1;transform:none;filter:none}}
+.hero .fade{opacity:0;animation:fd 1.4s ease 2s forwards}
+@keyframes fd{to{opacity:1}}
+.cue{position:absolute;left:50%;bottom:calc(5vh + 14px);z-index:4;transform:translateX(-50%);color:#fff;font-size:13px;text-decoration:none;opacity:.8;display:grid;justify-items:center;gap:6px}
+.cue i{width:1.5px;height:34px;background:linear-gradient(#fff,transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--red),var(--gold));transform:scaleX(0);transform-origin:left;z-index:60}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.sec figure img{transform:scale(1.15)}
+.sec h2{background:linear-gradient(90deg,#fff,#c9d6e2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .wrap{position:relative;z-index:4;width:100%}
+.hero h1{font-size:clamp(52px,10vw,132px);max-width:11ch;text-shadow:0 4px 40px rgba(0,0,0,.6);line-height:1}
+.hero p{font-size:clamp(18px,2vw,21px);max-width:44ch;margin-top:18px}
+.hero .cr{position:absolute;right:12px;bottom:calc(5vh + 6px);z-index:4;font-size:13px;opacity:.75;margin:0}
+.hero .cr a{color:#fff}
+.crest{display:flex;gap:14px;align-items:center;margin-bottom:18px;font-size:17px}
+.crest svg{width:44px;height:52px;flex:none}
+.facts{background:linear-gradient(180deg,#070d14,#0f1c29);color:#fff;border-top:1px solid #1d3044;border-bottom:1px solid #1d3044}
+.facts .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5em),1fr));gap:22px 28px}
+.facts b{display:block;font:400 clamp(24px,2.4vw,32px)/1.15 Prata,Georgia,serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.facts span{display:block;font-size:15px;line-height:1.4;opacity:.85}
+nav{position:sticky;top:0;z-index:20;background:#070d14;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 24px),transparent)}
+nav .wrap::-webkit-scrollbar,.track::-webkit-scrollbar{display:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:9px 12px;border-radius:8px;font-size:15px;min-height:40px}
+nav a:hover,nav a:focus-visible{background:var(--blue2)}
+nav a.on{background:#fff;color:#070d14}
+nav a.rt{color:var(--gold);font-weight:700}
+nav a.rt.on{background:var(--gold);color:#070d14}
+.sec .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start}
+.sec:nth-of-type(even) .wrap{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.sec:nth-of-type(even) figure{order:2}
+.sec:nth-of-type(even){background:#0b1621}
+.sec figure{box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
+figure{margin:0}
+figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:var(--card)}
+figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+figcaption a{color:var(--mut)}
+.sec h2{margin-bottom:16px}
+.lead{font-size:19px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:12px;margin:18px 0;padding:0;list-style:none}
+.kv li{border-top:2px solid var(--red);padding-top:6px;font-size:15px;color:var(--mut)}
+.kv b{display:block;color:var(--ink);font-size:20px}
+.more{font-size:15px;color:var(--mut);margin-top:16px}
+.more a{margin-right:12px;display:inline-block}
+ul.pl{padding-left:1.1em;margin:0 0 .9em}
+ul.pl li{margin-bottom:6px}
+.ppl{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px 22px;margin:18px 0;padding:0;list-style:none}
+.ppl li{font-size:16px}
+.ppl b{display:block;font-size:17px}
+.route{background:radial-gradient(ellipse at 70% 0%,#132a40,#070d14 60%);color:#fff}
+.route a{color:var(--gold)}
+.route .intro{max-width:760px;margin-bottom:28px}
+.route .intro h2{margin-bottom:18px}
+.route .intro p{font-size:19px}
+.rgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);align-items:start}
+.mapbox{position:sticky;top:72px;background:var(--water);border-radius:10px;overflow:hidden;border:1px solid #1d3044;box-shadow:0 0 0 1px #000,0 30px 80px -20px #000}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox .lg{position:absolute;right:10px;bottom:8px;font-size:13px;color:#e9eef2;background:rgba(7,13,20,.8);padding:4px 8px;border-radius:4px}
+.mk{cursor:pointer}
+.mk circle{fill:#c21f2f;stroke:#fff;stroke-width:1.6}
+.mk text{font:700 8px "PT Sans",sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.mk.on circle{fill:var(--gold);stroke:#070d14}
+.mk.on text{fill:#14202b}
+.mk:focus{outline:none}
+.mk:focus-visible circle{stroke:#ffd23c;stroke-width:3}
+.ml{font:600 7px "PT Sans",sans-serif;fill:#e9eef2;paint-order:stroke;stroke:rgba(6,15,24,.9);stroke-width:2.2px;pointer-events:none}
+.wl{font:italic 9px "PT Sans",sans-serif;fill:#3f6a8c;pointer-events:none}
+.stops{list-style:none;margin:0;padding:0;counter-reset:s}
+.stop{background:#0f1c29;color:#e9eef2;border-radius:10px;overflow:hidden;margin-bottom:18px;border:1.5px solid #1d3044;transition:border-color .4s}
+.stop.on{border-color:var(--gold)}
+.stop img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.stop .in{padding:16px 18px 18px}
+.stop h3{font-size:24px;margin:4px 0 6px}
+.stop .meta{font-size:14px;color:#93a4b3}
+.stop .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#c21f2f;color:#fff;font-weight:700;font-size:15px;margin-right:8px}
+.stop p{font-size:16px}
+.stop .sig{background:#0a1520;border-left:3px solid var(--gold);padding:10px 12px;font-size:15px;margin:10px 0}
+.stop .cr{font-size:13px;color:#93a4b3}
+.stop .cr a{color:#93a4b3}
+.go{font-size:15px;color:#a9bccb;padding:2px 6px 20px 18px;margin:-6px 0 18px 14px;border-left:2px dashed var(--gold)}
+.go b{color:#fff}
+.btn{font:700 15px "PT Sans",sans-serif;background:#0e3a5c;color:#fff;border:0;border-radius:6px;padding:10px 14px;min-height:44px;cursor:pointer}
+.btn:hover{background:#c21f2f}
+.btn:focus-visible{outline:3px solid #ffd23c}
+.btn[hidden]{display:none}
+.src{font-size:15px}
+.src .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:24px 40px}
+.src h2{font-size:32px;margin-bottom:12px}
+.src li{margin-bottom:6px;overflow-wrap:anywhere}
+footer{background:#03070b;color:#d7e3ec;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.hero>img{animation:kb 40s ease-out both}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.big{font:700 17px "PT Sans",sans-serif;border:0;border-radius:40px;padding:14px 24px;min-height:52px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.big.r{background:#c21f2f;color:#fff}
+.big.w{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.big:hover{filter:brightness(1.12)}
+.big:focus-visible{outline:3px solid #ffd23c;outline-offset:2px}
+.listen{font:700 15px "PT Sans",sans-serif;background:none;border:1.5px solid var(--red);color:var(--red);border-radius:30px;padding:8px 16px;min-height:44px;cursor:pointer;margin:0 0 14px}
+.listen:hover,.listen.on{background:var(--red);color:#fff}
+.sec figure{overflow:hidden;border-radius:6px}
+.sec figure img{cursor:zoom-in;border-radius:0}
+.stop img{cursor:zoom-in}
+#line{stroke-dasharray:4 3}
+#trav{fill:#ffd23c;stroke:#14202b;stroke-width:1.2;transition:cx .9s ease-in-out,cy .9s ease-in-out}
+.tourbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.tl{background:linear-gradient(180deg,#0b1621,#070d14);color:#fff}
+.tl h2{margin-bottom:8px}
+.tl .hint{color:#9fb6c8;font-size:15px;margin-bottom:22px}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 22px;position:relative;scrollbar-width:none;cursor:grab}
+.track.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.tldots{height:3px;background:#1d3044;border-radius:2px;margin-top:4px;overflow:hidden}
+.tldots i{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:2px}
+.ev{flex:0 0 min(78vw,270px);scroll-snap-align:start;background:#0f1c29;border:1px solid #1d3044;border-radius:8px;padding:18px;border-top:4px solid #c21f2f}
+.ev b{display:block;font:400 34px/1 Prata,Georgia,serif;color:#ffd23c;margin-bottom:8px;white-space:nowrap}
+.ev p{font-size:15px;margin:0;color:#dbe6ee}
+.tlnav{display:flex;gap:10px}
+.tlnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid #fff;background:none;color:#fff;font-size:20px;cursor:pointer}
+.tlnav button:hover{background:#fff;color:#0b2236}
+.quiz .wrap{max-width:820px}
+.q{border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:14px;background:var(--card)}
+.q h3{font:700 18px "PT Sans",sans-serif;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:8px}
+.opts button{font:16px "PT Sans",sans-serif;text-align:left;padding:10px 14px;min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--red)}
+.opts button.ok{background:#1f8a4c;border-color:#1f8a4c;color:#fff}
+.opts button.no{background:#c21f2f;border-color:#c21f2f;color:#fff}
+.q .ex{font-size:15px;color:var(--mut);margin:10px 0 0;min-height:0}
+.score{font:400 clamp(28px,4vw,40px) Prata,Georgia,serif;margin:18px 0}
+.player{position:fixed;left:50%;bottom:14px;transform:translate(-50%,140%);z-index:40;width:min(680px,calc(100% - 24px));background:#0f1c29;border:1px solid #2a4258;color:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:10px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;transition:transform .35s}
+.player{visibility:hidden}
+.player.show{transform:translate(-50%,0);visibility:visible}
+.player button{width:44px;height:44px;border-radius:50%;border:0;background:#c21f2f;color:#fff;font-size:18px;cursor:pointer}
+.player .x{background:none;border:1.5px solid rgba(255,255,255,.5);font-size:16px}
+.player .nm{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player .bar{height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin-top:6px;cursor:pointer}
+.player .bar i{display:block;height:100%;width:0;background:#ffd23c;border-radius:2px}
+.player .ctl{display:flex;gap:6px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(5,15,25,.92);display:none;place-items:center;padding:20px;cursor:zoom-out}
+.lb.show{display:grid}
+.lb img{max-height:86vh;border-radius:6px}
+.lb p{color:#cfdbe5;font-size:15px;text-align:center;margin-top:10px}
+.places{background:#0b1621}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button{font:600 15px "PT Sans",sans-serif;min-height:40px;padding:8px 14px;border-radius:30px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chips button i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.chips button[aria-pressed=true]{background:#fff;color:#070d14;border-color:#fff}
+.pgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,36px);align-items:start}
+.pm{position:relative;top:0}
+.pmk{cursor:pointer;transition:opacity .3s}
+.pmk circle{stroke:#070d14;stroke-width:1.2}
+.pmk.off{opacity:0;pointer-events:none}
+.pmk.on circle{stroke:#fff;stroke-width:2}
+.pmk:focus{outline:none}.pmk:focus-visible circle{stroke:#fff;stroke-width:2.5}
+.pcard{background:#0f1c29;border:1.5px solid #1d3044;border-radius:10px;padding:18px;margin-bottom:14px;min-height:150px}
+.pcard .c{font-size:14px;font-weight:700}
+.pcard h3{margin:4px 0 8px}
+.pcard p{font-size:16px;margin:0 0 8px}
+.plist{list-style:none;margin:0;padding:0;max-height:360px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#2a4258 transparent;border-top:1px solid var(--line)}
+.plist li{border-bottom:1px solid var(--line)}
+.plist li[hidden]{display:none}
+.plist button{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:center;width:100%;padding:10px 4px;min-height:44px;cursor:pointer;font-size:15px}
+.plist button:hover,.plist button:focus-visible{color:var(--gold)}
+.plist button i{width:9px;height:9px;border-radius:50%;flex:none}
+.plist button.on{color:var(--gold);font-weight:700}
+.langsw{position:absolute;top:calc(5vh + 14px);right:max(5vw,16px);z-index:5;color:#fff;text-decoration:none;font:700 15px "PT Sans",sans-serif;border:1.5px solid rgba(255,255,255,.6);border-radius:30px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;background:rgba(0,0,0,.25)}
+.langsw:hover,.langsw:focus-visible{background:#fff;color:#070d14}
+nav a.lang{border:1.5px solid var(--line);font-weight:700;margin-left:6px}
+@media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.cue{display:none}.rgrid{grid-template-columns:minmax(0,1fr)}.mapbox{position:relative;top:0}}
+@media(max-width:720px){.sec .wrap,.sec:nth-of-type(even) .wrap{grid-template-columns:minmax(0,1fr)}.sec:nth-of-type(even) figure{order:0}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero:before,.lbx,.cue i{animation:none}.lbx{height:5vh}.hero h1 .w,.hero .fade{animation:none;opacity:1;transform:none;filter:none}html{scroll-behavior:auto}.stop,.player,#trav,.sec figure img{transition:none}.hero>img,.mk.on circle{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+<header class="hero band" id="top">
+<div class="lbx t"></div><div class="lbx b"></div>
+<img src="img/hero.jpg" alt="Vyborg and its bays from above" fetchpriority="high">
+<a class="langsw" href="index.html" lang="ru">RU</a>
+<div class="wrap">
+<div class="crest"><svg viewBox="0 0 44 52" aria-hidden="true"><path d="M2 2h40v26c0 12-9 19-20 22C11 47 2 40 2 28z" fill="#0e3a5c" stroke="#fff" stroke-width="2"/><path d="M8 16h28v12H8z" fill="#c21f2f"/><path d="M8 16v-4h4v3h4v-3h4v3h4v-3h4v3h4v-3h4v4" fill="#c21f2f"/><path d="M6 34q4-3 8 0t8 0 8 0 8 0M8 40q4-3 7 0t7 0 7 0 7 0" fill="none" stroke="#fff" stroke-width="2"/></svg>A guide to the Leningrad Region</div>
+<h1><span class="w" style="animation-delay:.9s">Land</span> <span class="w" style="animation-delay:1.15s">of Three</span> <span class="w" style="animation-delay:1.4s">Waters</span></h1>
+<p class="fade">A land between the Baltic Sea and Lakes Ladoga and Onega. This is where Rus began, where Russia reached the sea, and where for centuries it defended its north-western frontier.</p>
+<div class="acts fade"><button class="big r" type="button" data-play="intro" data-name="Land of Three Waters: introduction">▶ Listen to the introduction</button><a class="big w" href="#route">Route of 11 fortresses</a></div>
+</div>
+<p class="cr">Photo: <a href="https://commons.wikimedia.org/wiki/File:Vyborg_North.jpg">ФГБУ «ИНФОРМАВТОДОР»</a>, CC BY 4.0</p>
+<a class="cue" href="#geo">Scroll<i></i></a>
+</header>
+
+<section class="facts band" aria-label="The region at a glance">
+<div class="wrap">
+<div><b>83.9k km²</b><span>area, 39th in Russia</span></div>
+<div><b>≈2 million</b><span>people, not counting St Petersburg</span></div>
+<div><b>1927</b><span>year the region was formed</span></div>
+<div><b>Gatchina</b><span>administrative centre since 2021</span></div>
+<div><b>753 AD</b><span>earliest date of Staraya Ladoga</span></div>
+</div>
+</section>
+
+<nav aria-label="Sections"><div class="wrap" id="nav">
+<a href="#geo">Geography</a><a href="#res">Resources</a><a href="#pop">Population</a><a href="#eco">Economy</a><a href="#hist">History</a><a href="#time">Timeline</a><a href="#cult">Culture</a><a href="#rel">Religion</a><a href="#people">Famous people</a><a href="#tour">Tourism</a><a href="#places">Map of places</a><a href="#route" class="rt">Route “Stone Shield of Rus”</a><a href="#quiz">Quiz</a><a href="#src">Sources</a><a href="index.html" class="lang" lang="ru">RU</a>
+</div></nav>
+
+<main>
+<section class="sec band" id="geo"><div class="wrap">
+<figure><img src="img/geo.jpg" alt="Sunset on the Kurgalsky Peninsula, Gulf of Finland" loading="lazy"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Закат_на_берегу_Кургальского_полуострова.jpg">SAibulatov</a>, CC BY-SA 4.0</figcaption></figure>
+<div>
+<h2>Geography</h2>
+<button class="listen" type="button" data-play="geo" data-name="Geography">▶ Listen</button>
+<p class="lead">The Leningrad Region lies in the north-west of the East European Plain and belongs to the North-Western Federal District. It is the only Russian region that borders two European Union countries at once: Finland and Estonia.</p>
+<p>St Petersburg, a separate federal subject, lies inside the region. Its Russian neighbours are Karelia and the Vologda, Novgorod and Pskov regions. To the west it opens onto the Gulf of Finland of the Baltic Sea; in the north-east it owns most of Lake Ladoga, the largest freshwater lake in Europe, and the south-western shore of Lake Onega.</p>
+<p>The land is mostly flat. The highest point, Mount Gapselga (291 m), is on the Vepsian Upland in the east. In the north lies the Karelian Isthmus with its rocks and thousands of glacial lakes; in the south, the Izhora Upland. The climate is between maritime and continental: mild winters, cool summers and the famous white nights of June.</p>
+<ul class="kv">
+<li><b>17.9k km²</b>area of Lake Ladoga</li>
+<li><b>74 km</b>length of the Neva</li>
+<li><b>&gt;1,800</b>lakes</li>
+<li><b>291 m</b>Mount Gapselga</li>
+</ul>
+<p class="more">More: <a href="https://en.wikipedia.org/wiki/Leningrad_Oblast">Wikipedia</a><a href="https://en.wikipedia.org/wiki/Lake_Ladoga">Lake Ladoga</a><a href="https://lenobl.ru/">Regional government</a></p>
+</div></div></section>
+
+<section class="sec band" id="res"><div class="wrap">
+<figure><img src="img/res.jpg" alt="Pine forest in the Leningrad Region" loading="lazy"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Forests_of_Leningrad_Oblast_2020-07-04.jpg">Alexey Komarov</a>, CC BY-SA 4.0</figcaption></figure>
+<div>
+<h2>Natural resources</h2>
+<button class="listen" type="button" data-play="res" data-name="Natural resources">▶ Listen</button>
+<p class="lead">The region’s main riches are forest, water and stone. Forest covers more than half of its territory, and the fresh water of Ladoga matters for the whole North-West.</p>
+<ul class="pl">
+<li><b>Bauxite</b> near Boksitogorsk and Tikhvin: the first aluminium ore deposit in the USSR, which fed the Volkhov aluminium plant.</li>
+<li><b>Phosphorites</b> near Kingisepp: raw material for mineral fertilisers.</li>
+<li><b>Oil shale</b> near the town of Slantsy, which takes its name from it.</li>
+<li><b>Granite</b> of the Karelian Isthmus: the columns of St Isaac’s Cathedral and the Alexander Column are made of Vyborg rapakivi granite.</li>
+<li><b>Limestone, sand, clay and peat</b> for construction; “Putilov slab” limestone paves the staircases of old St Petersburg.</li>
+</ul>
+<p>Nature is protected in the Nizhne-Svirsky Nature Reserve, the Vepsian Forest nature park, the Kurgalsky reserve on the Gulf of Finland and dozens of other protected sites, such as the Sablino caves and the Lindulovskaya Grove, the oldest planted larch forest in Russia.</p>
+<p class="more">More: <a href="https://en.wikipedia.org/wiki/Nizhne-Svirsky_Nature_Reserve">Nizhne-Svirsky Reserve</a><a href="https://en.wikipedia.org/wiki/Sablino_Caves">Sablino caves</a><a href="https://en.wikipedia.org/wiki/Lindulovskaya_Grove">Lindulovskaya Grove</a></p>
+</div></div></section>
+
+<section class="sec band" id="pop"><div class="wrap">
+<figure><img src="img/pop.jpg" alt="Gatchina from above" loading="lazy"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Pokrovsky_Sobor_(Gatchina)_aerial1.jpg">SadPetzl</a>, CC BY-SA 4.0</figcaption></figure>
+<div>
+<h2>Population</h2>
+<button class="listen" type="button" data-play="pop" data-name="Population">▶ Listen</button>
+<p class="lead">About 2 million people live in the region, and it is one of the few Russian regions whose population is growing, mostly because people move to new districts next to St Petersburg.</p>
+<p>The most populous district is Vsevolozhsky, where Murino and Kudrovo grew rapidly to become the largest towns of the region. Among the historic towns are Gatchina, Vyborg, Tikhvin, Kirishi, Sosnovy Bor and Volkhov.</p>
+<p>The great majority of residents are Russian. Historically the land was home to Finno-Ugric peoples: the Veps, Izhorians and Votes, today recognised as indigenous small-numbered peoples of Russia. Museums and cultural centres, such as the one in the Vepsian village of Vinnitsy, keep their languages and traditions alive.</p>
+<ul class="kv">
+<li><b>≈2.0 million</b>residents</li>
+<li><b>17</b>municipal districts and 1 urban district</li>
+<li><b>3 peoples</b>Veps, Izhorians, Votes</li>
+</ul>
+<p class="more">More: <a href="https://en.wikipedia.org/wiki/Veps">Veps</a><a href="https://en.wikipedia.org/wiki/Izhorians">Izhorians</a><a href="https://en.wikipedia.org/wiki/Votes">Votes</a></p>
+</div></div></section>
+
+<section class="sec band" id="eco"><div class="wrap">
+<figure><img src="img/eco.jpg" alt="Container terminal of the port of Ust-Luga" loading="lazy"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Ust-Luga_Container_terminal_2020.jpg">WeedNooon</a>, CC BY-SA 4.0</figcaption></figure>
+<div>
+<h2>Economy</h2>
+<button class="listen" type="button" data-play="eco" data-name="Economy">▶ Listen</button>
+<p class="lead">The Leningrad Region is Russia’s sea gate on the Baltic and one of the most industrialised regions of the North-West.</p>
+<ul class="pl">
+<li><b>Ports.</b> Ust-Luga is the largest port on the Baltic Sea by cargo volume; oil, oil products and coal pass through Primorsk and Vysotsk.</li>
+<li><b>Energy.</b> The Leningrad Nuclear Power Plant in Sosnovy Bor is one of the largest in the country; the Volkhov hydroelectric plant (1926) was the first of the GOELRO electrification plan.</li>
+<li><b>Refining and chemicals.</b> The oil refinery in Kirishi and fertiliser production in Kingisepp.</li>
+<li><b>Engineering.</b> The Tikhvin railcar plant and shipbuilding on the Neva and Svir.</li>
+<li><b>Timber and paper.</b> Pulp and paper mills in Svetogorsk and Syasstroy.</li>
+<li><b>Agriculture.</b> One of Russia’s leaders in egg and poultry production, with strong dairy farming.</li>
+</ul>
+<p class="more">More: <a href="https://en.wikipedia.org/wiki/Ust-Luga">Ust-Luga</a><a href="https://en.wikipedia.org/wiki/Leningrad_Nuclear_Power_Plant">Leningrad NPP</a><a href="https://en.wikipedia.org/wiki/Volkhov_Hydroelectric_Station">Volkhov hydro plant</a></p>
+</div></div></section>
+
+<section class="sec band" id="hist"><div class="wrap">
+<figure><img src="img/hist.jpg" alt="St Nicholas Monastery in Staraya Ladoga" loading="lazy"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Staraya_Ladoga._The_St._Nicholas_monastery.2.jpg">Александр Байдуков</a>, CC BY-SA 4.0</figcaption></figure>
+<div>
+<h2>History</h2>
+<button class="listen" type="button" data-play="hist" data-name="History">▶ Listen</button>
+<p class="lead">The history of the region is the story of Russia’s struggle for access to the Baltic Sea.</p>
+<ul class="pl">
+<li><b>753.</b> The oldest buildings of Ladoga, one of the first towns of Rus on the route “from the Varangians to the Greeks”. According to the chronicle, Rurik was invited here in 862.</li>
+<li><b>12th–15th centuries.</b> The lands belong to the Novgorod Republic. In 1240 Alexander Nevsky defeated the Swedes on the Neva, and in 1241 he took Koporye. In 1323 the first peace treaty with Sweden was signed at the Oreshek fortress.</li>
+<li><b>1617.</b> Under the Treaty of Stolbovo Russia lost access to the Baltic for almost a hundred years.</li>
+<li><b>1700–1721.</b> The Great Northern War: Peter the Great takes Nöteborg (Oreshek), founds St Petersburg in 1703 and wins back the coast under the Treaty of Nystad.</li>
+<li><b>1927.</b> The Leningrad Region is formed.</li>
+<li><b>1941–1944.</b> The siege of Leningrad lasted 872 days. The Road of Life ran across the ice of Ladoga; the blockade was broken on 18 January 1943 and fully lifted on 27 January 1944.</li>
+</ul>
+<p class="more">More: <a href="https://en.wikipedia.org/wiki/Staraya_Ladoga">Staraya Ladoga</a><a href="https://en.wikipedia.org/wiki/Great_Northern_War">Great Northern War</a><a href="https://en.wikipedia.org/wiki/Siege_of_Leningrad">Siege of Leningrad</a><a href="https://en.wikipedia.org/wiki/Road_of_Life">Road of Life</a></p>
+</div></div></section>
+
+<section class="tl band" id="time"><div class="wrap">
+<div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap"><div><h2>Timeline</h2><p class="hint">Thirteen centuries of the region’s history. Use the arrows, swipe or drag.</p></div><div class="tlnav"><button type="button" id="tlp" aria-label="Back">←</button><button type="button" id="tln" aria-label="Forward">→</button></div></div>
+<div class="track" id="track" tabindex="0" aria-label="Timeline"><div class="ev"><b>753</b><p>The first buildings of Ladoga, one of the oldest towns of Rus, are built.</p></div><div class="ev"><b>862</b><p>According to the chronicle, Rurik is invited to Ladoga: the start of the first dynasty of Russian princes.</p></div><div class="ev"><b>1240</b><p>Alexander Nevsky defeats the Swedes in the Battle of the Neva.</p></div><div class="ev"><b>1323</b><p>Treaty of Oreshek, the first treaty between Rus and Sweden.</p></div><div class="ev"><b>1384</b><p>Novgorod builds the Yam fortress on the Luga in just 33 days.</p></div><div class="ev"><b>1492</b><p>Ivan III founds Ivangorod opposite Livonian Narva.</p></div><div class="ev"><b>1617</b><p>Treaty of Stolbovo: Russia loses access to the Baltic.</p></div><div class="ev"><b>1702</b><p>Peter the Great takes Nöteborg and renames it Shlisselburg.</p></div><div class="ev"><b>1703</b><p>St Petersburg is founded at the mouth of the Neva.</p></div><div class="ev"><b>1710</b><p>Russian troops take Vyborg and Kexholm.</p></div><div class="ev"><b>1721</b><p>Treaty of Nystad returns the Baltic coast to Russia.</p></div><div class="ev"><b>1926</b><p>The Volkhov hydro plant, the first of the GOELRO plan, starts work.</p></div><div class="ev"><b>1927</b><p>The Leningrad Region is formed.</p></div><div class="ev"><b>1941</b><p>The siege of Leningrad begins; the Road of Life opens across the ice of Ladoga.</p></div><div class="ev"><b>1943</b><p>On 18 January Operation Iskra breaks the blockade.</p></div><div class="ev"><b>1944</b><p>On 27 January the siege of Leningrad is fully lifted.</p></div><div class="ev"><b>2021</b><p>Gatchina officially becomes the region’s administrative centre.</p></div></div>
+<div class="tldots" aria-hidden="true"><i id="tlbar"></i></div>
+</div></section>
+
+<section class="sec band" id="cult"><div class="wrap">
+<figure><img src="img/cult.jpg" alt="Gatchina Palace" loading="lazy"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Gatchina_Palace,_Southern_facade.jpg">Florstein</a>, CC BY-SA 4.0</figcaption></figure>
+<div>
+<h2>Culture</h2>
+<button class="listen" type="button" data-play="cult" data-name="Culture">▶ Listen</button>
+<p class="lead">The region surrounds St Petersburg with a ring of palaces, estates and museums, many of them tied to the great names of Russian culture.</p>
+<ul class="pl">
+<li><b>Gatchina.</b> The palace and park of Emperor Paul I and the Priory Palace, built with a rare rammed-earth technique. Part of the UNESCO World Heritage Site “Historic Centre of Saint Petersburg and Related Groups of Monuments”.</li>
+<li><b>Vyborg.</b> The only medieval town of Western European type in Russia, and Monrepos park on the rocks of Protective Bay.</li>
+<li><b>Pushkin places.</b> The cottage of the poet’s nanny Arina Rodionovna in Kobrino, and the Stationmaster’s House museum in Vyra, Russia’s first museum of a literary character.</li>
+<li><b>Rozhdestveno, Izvara, Tikhvin.</b> Museums of Vladimir Nabokov, Nicholas Roerich and Nikolai Rimsky-Korsakov.</li>
+<li><b>Folk culture.</b> The Vepsian folklore centre in Vinnitsy, Izhorian and Votic festivals, Tikhvin fairs.</li>
+</ul>
+<p class="more">More: <a href="https://en.wikipedia.org/wiki/Gatchina_Palace">Gatchina Palace</a><a href="https://en.wikipedia.org/wiki/Monrepos_(Vyborg)">Monrepos</a><a href="https://en.wikipedia.org/wiki/Vyborg">Vyborg</a></p>
+</div></div></section>
+
+<section class="sec band" id="rel"><div class="wrap">
+<figure><img src="img/rel.jpg" alt="Alexander-Svirsky Monastery" loading="lazy"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Alexander-Svirsky_Monastery_P7180485_2200.jpg">Alexxx1979</a>, CC BY-SA 4.0</figcaption></figure>
+<div>
+<h2>Religion</h2>
+<button class="listen" type="button" data-play="rel" data-name="Religion">▶ Listen</button>
+<p class="lead">Most believers are Orthodox Christians. The region belongs to three dioceses of the Russian Orthodox Church: Gatchina, Vyborg and Tikhvin.</p>
+<ul class="pl">
+<li><b>Alexander-Svirsky Monastery</b> (15th century) by the Svir River, keeping the relics of St Alexander of Svir; one of the largest monasteries of the North-West.</li>
+<li><b>Tikhvin Dormition Monastery</b> with the miracle-working Tikhvin Icon of the Mother of God, which returned from the USA in 2004 after 60 years abroad.</li>
+<li><b>Konevets Monastery</b> on Konevets Island in Lake Ladoga, founded in 1393.</li>
+<li><b>St Nicholas Monastery of Staraya Ladoga</b> and the 12th-century Church of St George with some of the oldest frescoes in Russia.</li>
+</ul>
+<p>Lutherans have also lived here for centuries: Ingrian Finns and Izhorians built churches, some of which still serve today, for example in Toksovo and Gubanitsy. There are also Muslim, Catholic and other communities.</p>
+<p class="more">More: <a href="https://en.wikipedia.org/wiki/Alexander-Svirsky_Monastery">Alexander-Svirsky Monastery</a><a href="https://en.wikipedia.org/wiki/Theotokos_of_Tikhvin">Tikhvin Icon</a><a href="https://en.wikipedia.org/wiki/Konevsky_Monastery">Konevets Monastery</a></p>
+</div></div></section>
+
+<section class="sec band" id="people"><div class="wrap">
+<figure><img src="img/people.jpg" alt="Rimsky-Korsakov House Museum in Tikhvin" loading="lazy"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Дом_Римского-Корсакова_плюс_полковая_церковь.jpg">Andreykokin</a>, CC BY-SA 4.0</figcaption></figure>
+<div>
+<h2>Famous people</h2>
+<button class="listen" type="button" data-play="people" data-name="Famous people">▶ Listen</button>
+<p class="lead">Rulers, saints, writers and artists known all over Russia are connected with the Leningrad land.</p>
+<ul class="ppl">
+<li><b>Rurik</b>According to the chronicle, ruled in Ladoga from 862; founder of the first dynasty of Russian rulers.</li>
+<li><b>Alexander Nevsky</b>Defeated the Swedes in the Battle of the Neva in 1240 and freed Koporye.</li>
+<li><b>Peter the Great</b>Won back the Baltic, founded Shlisselburg and Novaya Ladoga, built the Ladoga Canal.</li>
+<li><b>Paul I</b>Made Gatchina his residence and a model town.</li>
+<li><b>Abram Gannibal</b>Pushkin’s great-grandfather, owned the Suyda estate near Gatchina.</li>
+<li><b>Arina Rodionovna</b>Pushkin’s nanny, born in Lampovo, lived in Kobrino.</li>
+<li><b>Nikolai Rimsky-Korsakov</b>Composer, born in Tikhvin in 1844.</li>
+<li><b>Nicholas Roerich</b>Painter and traveller, excavated and worked at the Izvara estate.</li>
+<li><b>Vladimir Nabokov</b>Writer, spent his childhood in Vyra and Rozhdestveno.</li>
+</ul>
+<p class="more">More: <a href="https://en.wikipedia.org/wiki/Nikolai_Rimsky-Korsakov">Rimsky-Korsakov</a><a href="https://en.wikipedia.org/wiki/Arina_Rodionovna">Arina Rodionovna</a><a href="https://en.wikipedia.org/wiki/Nicholas_Roerich">Nicholas Roerich</a></p>
+</div></div></section>
+
+<section class="sec band" id="tour"><div class="wrap">
+<figure><img src="img/tour.jpg" alt="Monrepos park in Vyborg" loading="lazy"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Monrepo_nature_park.jpg">Krimarka</a>, CC BY-SA 4.0</figcaption></figure>
+<div>
+<h2>Tourism</h2>
+<button class="listen" type="button" data-play="tour" data-name="Tourism">▶ Listen</button>
+<p class="lead">The Leningrad Region is one of the most visited in Russia: almost any place in it can be reached from St Petersburg within a day.</p>
+<ul class="pl">
+<li><b>History and fortresses:</b> Vyborg, Staraya Ladoga, Koporye, Ivangorod, Oreshek (see our route below).</li>
+<li><b>Palaces and estates:</b> Gatchina, Priyutino, Rozhdestveno, Maryino, Izvara.</li>
+<li><b>Nature:</b> Kurgalsky Peninsula, Sablino caves, Tosno waterfall, Vepsian Forest, Lindulovskaya Grove.</li>
+<li><b>Pilgrimage:</b> Tikhvin, Alexander-Svirsky and Konevets monasteries.</li>
+<li><b>Outdoors:</b> canoe routes on the Vuoksa and Oyat, ski slopes at Korobitsyno and Okhta, sailing on the Gulf of Finland and Ladoga.</li>
+<li><b>Memory:</b> the Road of Life, the Nevsky Pyatachok and Sinyavino Heights memorials, the Breakthrough panorama museum.</li>
+</ul>
+<p class="more">More: <a href="https://lentravel.ru/">Regional tourism portal</a><a href="https://en.wikipedia.org/wiki/Monrepos_(Vyborg)">Monrepos</a><a href="https://en.wikipedia.org/wiki/Sablino_Caves">Sablino</a></p>
+</div></div></section>
+
+<section class="places band" id="places"><div class="wrap">
+<h2>Map of places</h2>
+<p class="lead" style="margin:14px 0 18px;max-width:760px">Every place from the guide on one map. Pick a theme and tap a point to learn about it.</p>
+<div class="chips" id="chips" role="group" aria-label="Themes"><button type="button" data-f="all" aria-pressed="true">All places</button><button type="button" data-f="rel" aria-pressed="false"><i style="background:#e8b44a"></i>Holy places</button><button type="button" data-f="cult" aria-pressed="false"><i style="background:#ff6b9a"></i>Palaces & museums</button><button type="button" data-f="nat" aria-pressed="false"><i style="background:#4cc38a"></i>Nature</button><button type="button" data-f="mem" aria-pressed="false"><i style="background:#ff4452"></i>Memory</button><button type="button" data-f="eco" aria-pressed="false"><i style="background:#5fb3ff"></i>Economy</button></div>
+<div class="pgrid">
+<div class="mapbox pm"><svg id="pmap" viewBox="0 0 470.0 355.0" role="img" aria-label="Map of sights in the Leningrad Region"><g id="pbase"></g><g id="pmk"></g></svg></div>
+<div class="pinfo">
+<div class="pcard" id="pcard" aria-live="polite"></div>
+<ol class="plist" id="plist"><li data-cat="rel" data-catn="Holy places" data-col="#e8b44a" data-lat="60.807" data-lon="33.727" data-name="Alexander-Svirsky Monastery" data-d="Founded in the 15th century by St Alexander of Svir, whose relics rest in the Trinity Cathedral; one of the largest monasteries of the North-West." data-w="https://en.wikipedia.org/w/index.php?search=Alexander-Svirsky%20Monastery"><button type="button"><i style="background:#e8b44a"></i>Alexander-Svirsky Monastery</button></li><li data-cat="rel" data-catn="Holy places" data-col="#e8b44a" data-lat="59.64" data-lon="33.5" data-name="Tikhvin Dormition Monastery" data-d="Home of the miracle-working Tikhvin Icon of the Mother of God, returned to Russia in 2004. Dormition Cathedral of the 16th century." data-w="https://en.wikipedia.org/w/index.php?search=Tikhvin%20Dormition%20Monastery"><button type="button"><i style="background:#e8b44a"></i>Tikhvin Dormition Monastery</button></li><li data-cat="rel" data-catn="Holy places" data-col="#e8b44a" data-lat="60.858" data-lon="30.613" data-name="Konevets Monastery" data-d="A monastery on Konevets Island in Lake Ladoga, founded in 1393 by St Arseny of Konevets." data-w="https://en.wikipedia.org/w/index.php?search=Konevets%20Monastery"><button type="button"><i style="background:#e8b44a"></i>Konevets Monastery</button></li><li data-cat="rel" data-catn="Holy places" data-col="#e8b44a" data-lat="60.533" data-lon="33.083" data-name="Vvedeno-Oyatsky Convent" data-d="A convent on the Oyat River, founded at the burial place of the parents of St Alexander of Svir." data-w="https://en.wikipedia.org/w/index.php?search=Vvedeno-Oyatsky%20Convent"><button type="button"><i style="background:#e8b44a"></i>Vvedeno-Oyatsky Convent</button></li><li data-cat="rel" data-catn="Holy places" data-col="#e8b44a" data-lat="60.014" data-lon="32.318" data-name="St Nicholas Monastery, Staraya Ladoga" data-d="One of the oldest monasteries of the Ladoga area, on the bank of the Volkhov." data-w="https://en.wikipedia.org/w/index.php?search=St%20Nicholas%20Monastery%2C%20Staraya%20Ladoga"><button type="button"><i style="background:#e8b44a"></i>St Nicholas Monastery, Staraya Ladoga</button></li><li data-cat="cult" data-catn="Palaces &amp; museums" data-col="#ff6b9a" data-lat="59.564" data-lon="30.108" data-name="Gatchina Palace" data-d="Residence of Emperor Paul I, a UNESCO site. Landscape park with lakes and the Priory Palace." data-w="https://en.wikipedia.org/w/index.php?search=Gatchina%20Palace"><button type="button"><i style="background:#ff6b9a"></i>Gatchina Palace</button></li><li data-cat="cult" data-catn="Palaces &amp; museums" data-col="#ff6b9a" data-lat="60.017" data-lon="30.66" data-name="Priyutino Estate" data-d="Estate of A. N. Olenin, president of the Academy of Arts; Pushkin, Krylov and Bryullov visited here." data-w="https://en.wikipedia.org/w/index.php?search=Priyutino%20Estate"><button type="button"><i style="background:#ff6b9a"></i>Priyutino Estate</button></li><li data-cat="cult" data-catn="Palaces &amp; museums" data-col="#ff6b9a" data-lat="59.324" data-lon="29.945" data-name="Rozhdestveno" data-d="Vladimir Nabokov’s estate museum on the high bank of the Oredezh." data-w="https://en.wikipedia.org/w/index.php?search=Rozhdestveno"><button type="button"><i style="background:#ff6b9a"></i>Rozhdestveno</button></li><li data-cat="cult" data-catn="Palaces &amp; museums" data-col="#ff6b9a" data-lat="59.378" data-lon="29.973" data-name="Vyra" data-d="The Stationmaster’s House: Russia’s first museum of a literary character, based on Pushkin’s story." data-w="https://en.wikipedia.org/w/index.php?search=Vyra"><button type="button"><i style="background:#ff6b9a"></i>Vyra</button></li><li data-cat="cult" data-catn="Palaces &amp; museums" data-col="#ff6b9a" data-lat="59.43" data-lon="30.13" data-name="Kobrino" data-d="The cottage of Pushkin’s nanny Arina Rodionovna, who lived here with her family." data-w="https://en.wikipedia.org/w/index.php?search=Kobrino"><button type="button"><i style="background:#ff6b9a"></i>Kobrino</button></li><li data-cat="cult" data-catn="Palaces &amp; museums" data-col="#ff6b9a" data-lat="59.342" data-lon="29.593" data-name="Izvara" data-d="Nicholas Roerich’s estate museum, where the painter spent his childhood and made his first excavations." data-w="https://en.wikipedia.org/w/index.php?search=Izvara"><button type="button"><i style="background:#ff6b9a"></i>Izvara</button></li><li data-cat="cult" data-catn="Palaces &amp; museums" data-col="#ff6b9a" data-lat="59.65" data-lon="33.53" data-name="Rimsky-Korsakov House Museum" data-d="The house in Tikhvin where the composer was born in 1844." data-w="https://en.wikipedia.org/w/index.php?search=Rimsky-Korsakov%20House%20Museum"><button type="button"><i style="background:#ff6b9a"></i>Rimsky-Korsakov House Museum</button></li><li data-cat="cult" data-catn="Palaces &amp; museums" data-col="#ff6b9a" data-lat="60.728" data-lon="28.733" data-name="Monrepos Park" data-d="A rocky landscape park of the 18th–19th centuries on Protective Bay in Vyborg." data-w="https://en.wikipedia.org/w/index.php?search=Monrepos%20Park"><button type="button"><i style="background:#ff6b9a"></i>Monrepos Park</button></li><li data-cat="nat" data-catn="Nature" data-col="#4cc38a" data-lat="59.667" data-lon="30.796" data-name="Sablino caves and Tosno waterfall" data-d="19th-century underground workings where bats winter, and the widest waterfall in the region." data-w="https://en.wikipedia.org/w/index.php?search=Sablino%20caves%20and%20Tosno%20waterfall"><button type="button"><i style="background:#4cc38a"></i>Sablino caves and Tosno waterfall</button></li><li data-cat="nat" data-catn="Nature" data-col="#4cc38a" data-lat="60.75" data-lon="32.95" data-name="Nizhne-Svirsky Nature Reserve" data-d="The region’s only strict nature reserve: forests and bogs along the Svir, a nesting area for birds." data-w="https://en.wikipedia.org/w/index.php?search=Nizhne-Svirsky%20Nature%20Reserve"><button type="button"><i style="background:#4cc38a"></i>Nizhne-Svirsky Nature Reserve</button></li><li data-cat="nat" data-catn="Nature" data-col="#4cc38a" data-lat="60.15" data-lon="34.45" data-name="Vepsian Forest" data-d="A nature park on the Vepsian Upland, homeland of the Veps, with the highest point of the region." data-w="https://en.wikipedia.org/w/index.php?search=Vepsian%20Forest"><button type="button"><i style="background:#4cc38a"></i>Vepsian Forest</button></li><li data-cat="nat" data-catn="Nature" data-col="#4cc38a" data-lat="59.7" data-lon="28.12" data-name="Kurgalsky Peninsula" data-d="Dunes, bogs and grey seal rookeries on the Gulf of Finland." data-w="https://en.wikipedia.org/w/index.php?search=Kurgalsky%20Peninsula"><button type="button"><i style="background:#4cc38a"></i>Kurgalsky Peninsula</button></li><li data-cat="nat" data-catn="Nature" data-col="#4cc38a" data-lat="60.239" data-lon="29.548" data-name="Lindulovskaya Grove" data-d="The oldest planted larch grove in Russia, laid out in 1738 to grow timber for the navy." data-w="https://en.wikipedia.org/w/index.php?search=Lindulovskaya%20Grove"><button type="button"><i style="background:#4cc38a"></i>Lindulovskaya Grove</button></li><li data-cat="mem" data-catn="Memory" data-col="#ff4452" data-lat="60.124" data-lon="31.079" data-name="Osinovets Lighthouse" data-d="The start of the Road of Life across Ladoga that supplied besieged Leningrad." data-w="https://en.wikipedia.org/w/index.php?search=Osinovets%20Lighthouse"><button type="button"><i style="background:#ff4452"></i>Osinovets Lighthouse</button></li><li data-cat="mem" data-catn="Memory" data-col="#ff4452" data-lat="60.07" data-lon="31.035" data-name="“Broken Ring”" data-d="A memorial on the Road of Life in Kokkorevo, a symbol of the broken blockade." data-w="https://en.wikipedia.org/w/index.php?search=Broken%20Ring"><button type="button"><i style="background:#ff4452"></i>“Broken Ring”</button></li><li data-cat="mem" data-catn="Memory" data-col="#ff4452" data-lat="59.873" data-lon="30.999" data-name="Breakthrough panorama museum" data-d="A museum in Kirovsk about breaking the blockade in January 1943." data-w="https://en.wikipedia.org/w/index.php?search=Breakthrough%20panorama%20museum"><button type="button"><i style="background:#ff4452"></i>Breakthrough panorama museum</button></li><li data-cat="mem" data-catn="Memory" data-col="#ff4452" data-lat="59.858" data-lon="31.12" data-name="Sinyavino Heights" data-d="A memorial at the site of heavy fighting in 1941–1943 to break the siege." data-w="https://en.wikipedia.org/w/index.php?search=Sinyavino%20Heights"><button type="button"><i style="background:#ff4452"></i>Sinyavino Heights</button></li><li data-cat="eco" data-catn="Economy" data-col="#5fb3ff" data-lat="59.68" data-lon="28.4" data-name="Port of Ust-Luga" data-d="The largest port on the Baltic Sea by cargo volume." data-w="https://en.wikipedia.org/w/index.php?search=Port%20of%20Ust-Luga"><button type="button"><i style="background:#5fb3ff"></i>Port of Ust-Luga</button></li><li data-cat="eco" data-catn="Economy" data-col="#5fb3ff" data-lat="59.85" data-lon="29.04" data-name="Leningrad Nuclear Power Plant" data-d="A nuclear power plant in Sosnovy Bor, one of the largest in Russia." data-w="https://en.wikipedia.org/w/index.php?search=Leningrad%20Nuclear%20Power%20Plant"><button type="button"><i style="background:#5fb3ff"></i>Leningrad Nuclear Power Plant</button></li><li data-cat="eco" data-catn="Economy" data-col="#5fb3ff" data-lat="59.447" data-lon="32.02" data-name="Kirishi" data-d="A town of oil refiners with one of the largest refineries in the country." data-w="https://en.wikipedia.org/w/index.php?search=Kirishi"><button type="button"><i style="background:#5fb3ff"></i>Kirishi</button></li><li data-cat="eco" data-catn="Economy" data-col="#5fb3ff" data-lat="59.915" data-lon="32.34" data-name="Volkhov hydro plant" data-d="The first large hydroelectric plant of the USSR, opened in 1926 under the GOELRO plan." data-w="https://en.wikipedia.org/w/index.php?search=Volkhov%20hydro%20plant"><button type="button"><i style="background:#5fb3ff"></i>Volkhov hydro plant</button></li><li data-cat="eco" data-catn="Economy" data-col="#5fb3ff" data-lat="60.36" data-lon="28.61" data-name="Port of Primorsk" data-d="An oil port on the northern shore of the Gulf of Finland." data-w="https://en.wikipedia.org/w/index.php?search=Port%20of%20Primorsk"><button type="button"><i style="background:#5fb3ff"></i>Port of Primorsk</button></li></ol>
+</div>
+</div>
+</div></section>
+
+<section class="route band" id="route"><div class="wrap">
+<div class="intro">
+<h2>Route “Stone Shield of Rus”</h2>
+<p>Eleven fortresses and forts that guarded the country’s north-western frontier for a thousand years: from Varangian Ladoga to a fort built just before the First World War.</p>
+<p>The route loops along the waterways these fortresses protected: the Volkhov and Ladoga, the source of the Neva, the Vuoksa and the Karelian Isthmus, the shores of the Gulf of Finland, the Luga and the Narva. About 900 km, 4–5 days by car or with a group. Tap a number on the map or scroll the list. Every stop has an audio guide, or play the whole tour and the map will lead you along the route.</p>
+<div class="tourbar"><button class="big r" type="button" id="tour">▶ Full audio tour · 11 stops</button></div>
+</div>
+<div class="rgrid">
+<div class="mapbox" id="mapbox">
+<svg id="map" viewBox="0 0 470.0 355.0" role="img" aria-label="Map of the Leningrad Region with route stops">
+<rect width="470.0" height="355.0" fill="var(--land)"/>
+<defs><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<path d="M222.1,179.9L228.5,179.3L231.3,175.6L236.6,164.5L240.7,151.5M222.1,179.9L220.1,181.4L219.2,187.2L218.1,189.1L207.0,195.5L203.0,194.2L194.2,185.4L189.5,179.2L186.9,179.6L181.0,183.4M240.7,151.5L245.5,137.9L252.7,128.5L269.9,119.1L275.2,111.5L281.5,106.7L306.9,118.1L309.2,122.1L309.5,127.9M309.5,127.9L309.7,127.7M309.5,127.9L315.2,124.8L323.2,122.6L324.6,120.3L325.3,116.2L328.2,113.2L328.5,111.0L331.3,109.4L333.1,110.5L334.1,110.1L336.9,102.9L338.3,101.9L352.8,99.1L355.3,94.2L359.2,89.5L359.3,85.9L361.5,83.4L364.3,78.4L365.6,77.4L370.9,79.2L373.2,82.7L375.4,83.5L384.5,81.5L391.8,77.9L408.3,76.9L410.0,76.0L411.3,73.0M196.7,112.0L199.4,110.0L205.0,109.5L211.4,111.1L223.6,117.7L230.1,126.0M230.1,126.0L240.6,151.4M193.9,117.6L189.0,111.3L181.9,107.0L173.7,104.6L167.9,107.8L157.6,108.5L154.9,107.8L149.8,103.3M109.4,54.6L109.3,59.2L109.9,61.2L112.8,64.1L113.2,65.5L112.8,67.6L122.6,74.5L126.9,82.7L129.3,85.7L135.1,87.2L136.8,88.8L138.2,92.9L149.8,103.3M193.9,117.6L195.2,116.6L195.1,113.8L196.7,112.0M430.6,140.4L438.3,146.2L438.1,147.6L437.1,148.8L434.6,149.3L432.7,151.7L432.1,155.2L432.8,156.4L442.4,157.5L444.0,159.2L444.6,165.1L447.5,168.6L456.2,170.1L460.0,174.6L464.5,174.7L466.0,175.7L470.0,182.1M79.1,239.4L77.3,243.6L75.9,244.7L71.5,247.0L68.0,246.2L66.0,247.2L64.8,249.5L63.6,253.9L63.5,257.7M56.7,275.6L48.1,283.7L42.4,292.2L40.6,296.6L40.9,301.4L46.1,325.7L47.3,333.7L47.1,338.3L44.7,343.0L44.1,348.1L44.7,352.8L45.7,355.0M79.1,239.4L79.3,237.5L76.9,234.9L75.2,231.0L71.9,228.7L71.0,227.0M56.7,275.6L57.2,272.9L58.7,270.5L59.7,264.8L62.7,260.6L63.5,257.7M235.0,323.3L235.3,330.1L236.6,335.1L237.8,337.9M270.0,228.3L274.7,218.9L275.3,215.0L276.9,211.1L279.7,208.3L282.5,202.2L287.8,199.4L288.9,197.8L288.9,193.3L287.8,187.2L287.8,183.3L285.8,175.0L287.2,171.7L285.8,166.1L285.8,164.4L287.2,161.1M235.0,323.3L235.2,319.8L236.1,317.9L239.4,315.6L245.0,309.4L245.6,304.4L247.2,301.1L248.3,296.1L251.1,292.8L257.8,278.9L260.3,269.5L263.1,266.1L265.3,254.4L263.1,245.6L263.9,244.4L264.4,238.9L270.0,228.3M237.8,337.9L238.5,340.2L243.2,349.2L243.9,353.3M244.2,355.0L244.2,352.8M238.6,332.8L238.6,335.7L237.8,337.9M238.6,332.8L238.6,330.4L239.5,329.1L246.9,325.6L248.5,325.2L250.9,327.3L252.3,327.3L252.8,325.5L255.6,323.4L256.4,321.5L256.0,319.1L256.7,317.9L258.2,317.1L259.7,318.9L262.3,314.5L267.4,312.2L274.4,312.4L276.5,315.1L282.4,315.0L281.2,317.0L281.7,318.2L285.9,319.8L289.3,325.2L291.0,326.2L292.0,325.7L294.3,320.3L294.9,315.6L297.5,314.3L299.4,311.9L300.6,306.6L302.7,305.5L309.7,297.8L311.0,295.7L312.2,291.5L318.4,291.0L322.0,292.3L323.7,289.6L326.0,289.6L327.2,291.0L331.1,291.7L332.1,293.7L336.6,294.0L338.5,295.4L338.5,297.6L334.8,307.5L335.2,308.8L338.9,312.6L341.7,319.1L345.5,320.4L347.4,323.5L350.2,325.0L354.8,323.2L357.7,324.0L360.7,328.6L362.8,330.4L364.0,333.5L366.7,335.0L367.1,336.9L366.7,339.0L367.7,342.9L370.1,344.1L372.9,347.2L378.9,348.8L382.1,352.5L386.4,352.3L387.4,353.3L393.3,355.0M230.1,126.0L226.5,111.1L225.0,97.9L226.7,68.4L224.7,45.3L224.7,36.2L218.9,11.8L218.8,1.9M219.5,0.0L218.8,1.9" fill="none" stroke="#1f4766" stroke-width=".8"/>
+<path d="M62.4,118.9L61.9,117.2L64.0,114.2L76.8,100.9L78.7,97.1L81.0,96.7L85.6,90.9L86.2,89.2L86.8,89.6L93.2,82.7L94.2,82.5L96.2,79.3L102.8,80.0L104.2,77.1L105.7,70.6L110.2,65.7L110.9,62.8L117.9,59.9L121.5,55.8L132.0,48.2L135.3,42.1L138.4,47.2L141.2,49.4L145.1,49.6L146.1,51.1L147.6,50.9L148.3,52.7L147.6,53.4L148.5,55.4L148.2,56.6L159.8,57.9L160.6,58.8L162.7,57.8L165.4,58.9L181.7,70.6L185.0,76.0L189.0,79.7L193.3,86.1L191.6,88.2L195.0,89.8L196.6,92.4L196.8,100.8L194.9,101.3L194.7,102.2L196.4,107.7L196.3,111.0L196.7,112.0L205.3,117.0L206.4,121.3L208.8,124.4L208.1,127.1L208.5,129.9L209.2,131.1L209.8,131.0L211.2,128.5L212.9,131.5L218.1,151.3L219.5,154.4L221.4,157.0L225.3,159.8L225.9,162.1L224.4,168.1L227.5,170.9L228.1,173.1L225.4,176.2L224.9,178.6L222.1,179.9L223.6,181.7L229.3,183.4L232.2,181.4L236.2,180.6L237.5,181.0L239.3,184.4L241.4,184.9L246.9,182.3L248.5,179.9L248.9,177.0L248.4,174.0L246.4,169.7L247.0,166.8L250.3,162.1L250.3,160.3L248.5,161.5L249.4,158.3L256.2,151.5L256.8,149.1L258.9,150.4L272.5,151.0L276.3,153.9L278.2,153.4L281.9,159.7L284.6,161.6L294.9,158.5L298.5,155.9L301.0,151.2L301.3,148.6L301.1,146.1L298.9,139.8L299.6,138.9L302.3,138.9L304.3,134.7L303.6,131.0L302.1,129.7L299.7,125.0L299.3,123.1L300.1,120.5L301.9,119.9L303.9,120.6L306.0,123.0L308.1,123.7L308.8,124.4L308.6,128.0L309.2,129.2L311.1,123.5L317.4,112.1L317.7,109.3L316.6,106.6L315.9,106.1L316.2,103.9L323.4,103.2L327.9,101.1L327.7,99.6L328.7,96.4L333.2,95.5L329.0,92.9L330.5,92.2L329.9,91.6L330.3,89.5L331.0,90.7L331.8,90.5L333.1,88.2L332.5,87.7L343.3,82.2L343.3,79.9L341.1,76.7L342.5,74.7L347.1,74.6L347.3,76.6L349.4,77.6L350.4,79.1L354.6,79.4L356.0,81.0L359.3,81.3L359.2,80.3L360.6,80.3L361.0,77.9L363.1,74.7L364.0,71.1L366.0,67.6L366.0,66.1L365.5,65.6L364.1,64.8L362.2,65.6L361.8,64.5L356.9,62.0L356.3,63.7L354.3,63.7L353.0,65.4L353.1,67.6L352.6,68.0L349.6,68.6L347.2,67.1L347.2,65.6L346.2,64.0L344.6,63.5L342.5,59.7L344.2,58.6L347.5,53.8L353.4,53.6L353.4,51.8L379.3,51.4L379.3,50.6L381.8,50.6L386.7,52.9L387.9,55.5L388.7,55.5L391.1,60.5L392.1,60.5L393.4,58.6L393.5,56.5L394.5,55.0L393.2,54.2L393.9,53.1L393.9,51.5L395.7,50.7L397.1,48.9L397.3,47.5L402.9,47.6L407.5,45.3L406.9,43.8L408.5,43.7L409.7,46.0L413.7,46.1L417.5,48.5L424.1,49.4L424.2,51.3L428.5,51.3L429.9,49.0L431.2,50.2L434.9,49.8L437.6,46.5L438.5,47.3L439.7,46.8L438.3,50.8L438.5,51.8L437.9,52.4L437.5,57.3L440.1,57.4L439.6,58.3L439.7,60.9L446.2,56.8L449.4,56.5L454.0,59.8L454.6,62.2L452.0,66.0L451.4,69.2L447.8,73.9L446.4,74.1L441.4,68.5L436.3,66.5L434.5,66.3L431.0,70.0L429.1,70.3L427.8,69.2L424.0,63.8L421.4,61.8L422.4,58.5L423.6,57.2L425.5,57.0L430.8,60.7L431.3,58.2L432.9,58.0L428.1,56.6L424.0,52.5L422.8,55.1L417.8,55.3L414.3,52.3L411.9,52.1L410.5,54.4L410.6,60.0L409.3,60.6L408.6,62.9L410.2,65.1L409.9,67.3L411.7,70.9L411.3,73.0L413.8,72.2L416.0,69.6L413.7,66.2L416.0,65.6L418.1,68.2L420.8,67.7L423.9,69.6L425.4,69.1L427.2,71.6L426.9,73.0L424.6,75.1L427.6,75.0L431.2,72.5L433.4,74.4L438.4,69.1L443.3,72.5L445.6,76.6L444.9,76.9L444.5,79.1L446.5,82.7L446.0,83.8L445.9,85.6L444.4,86.7L443.5,89.0L440.5,89.6L438.2,88.9L433.1,90.4L432.7,90.8L433.0,91.6L432.1,91.6L431.2,94.9L430.0,95.1L428.8,98.0L429.2,99.9L431.9,101.9L431.9,103.6L430.4,105.2L432.9,106.1L434.1,111.2L433.6,114.0L434.9,114.9L433.0,139.1L433.7,141.4L432.7,141.7L431.9,145.9L428.1,149.4L429.3,150.4L428.7,153.8L429.1,154.9L427.8,159.8L428.8,162.2L430.4,163.6L430.7,167.6L427.0,170.7L427.3,172.9L434.1,173.6L434.3,175.0L436.1,175.5L436.1,176.9L442.3,177.2L442.4,183.3L441.1,184.4L438.8,189.2L440.4,203.1L442.1,204.5L448.3,203.9L449.2,202.9L450.8,203.8L450.3,213.6L444.7,209.8L444.7,221.4L443.3,220.3L440.5,222.0L441.3,223.2L444.5,222.9L445.6,224.7L435.8,223.0L435.9,226.4L438.7,227.7L440.4,230.9L439.5,232.1L442.0,232.4L441.3,234.1L442.3,233.8L437.4,238.4L435.7,237.8L434.9,239.9L435.0,240.9L437.7,242.7L439.5,242.3L439.6,242.9L439.1,242.9L439.8,243.2L437.9,244.3L432.3,244.8L429.4,246.4L429.8,247.3L428.9,249.2L426.5,250.1L421.2,249.8L420.0,250.3L418.8,252.6L416.8,252.8L416.0,252.3L415.6,250.9L416.3,253.7L413.2,253.4L412.5,254.9L412.5,257.8L411.9,258.1L411.7,260.2L412.2,260.3L411.7,262.3L410.2,262.3L408.1,266.1L406.1,266.5L406.3,265.2L405.3,265.2L402.9,262.9L401.4,263.6L397.8,263.2L395.6,260.5L394.0,260.8L392.5,259.0L391.2,260.5L391.2,259.3L389.9,258.9L389.6,256.7L389.0,257.2L387.5,254.6L386.0,255.9L386.5,256.6L384.2,257.2L382.8,256.1L382.4,254.3L380.8,254.5L380.6,257.1L380.2,257.6L377.9,256.7L375.3,258.0L375.2,259.1L375.9,259.3L375.8,260.8L375.0,261.3L373.4,260.0L371.6,260.2L368.6,257.6L368.3,256.4L367.3,256.3L366.5,255.0L366.8,253.8L366.4,251.2L365.4,254.3L360.0,254.9L359.6,253.4L360.4,252.0L361.0,252.3L361.0,251.6L360.0,251.1L359.7,250.2L360.3,250.1L360.2,249.1L359.1,248.5L358.7,246.7L357.9,247.1L358.2,246.2L357.8,245.7L357.2,246.2L354.5,243.9L353.0,244.1L353.5,242.9L353.2,242.3L351.1,242.2L351.5,236.8L346.8,236.3L346.2,237.2L342.5,237.3L337.4,236.5L337.1,243.5L336.3,243.4L333.1,242.9L333.1,241.3L331.7,238.8L327.8,236.6L326.9,237.9L325.6,236.1L323.3,237.0L323.6,236.5L323.0,236.1L322.8,233.1L319.6,232.4L318.3,233.0L318.5,235.8L316.9,237.7L316.1,240.1L312.3,240.1L306.6,247.9L307.2,248.5L306.5,249.3L307.2,250.2L306.8,251.0L308.5,253.1L308.3,254.4L306.9,255.4L308.2,256.2L306.4,257.6L306.3,260.2L304.0,260.5L302.5,263.1L300.8,264.0L298.2,263.4L298.8,261.4L295.0,263.7L292.4,264.2L292.4,263.2L291.5,263.3L289.5,260.8L291.6,259.8L293.8,261.2L293.8,259.8L287.4,257.8L285.2,256.1L283.9,253.8L285.1,253.5L284.3,252.5L285.8,250.9L284.5,250.6L284.0,249.1L285.9,248.6L284.6,248.6L284.8,247.1L283.8,246.1L282.4,246.0L280.9,247.4L280.0,246.0L282.6,242.8L283.0,241.7L281.8,240.7L282.7,242.4L279.6,244.7L279.2,243.9L281.2,241.7L281.3,239.5L280.9,239.5L281.1,241.2L279.4,243.1L275.7,237.8L275.9,236.7L274.8,236.8L271.6,234.5L271.6,236.2L270.1,234.0L268.5,234.5L269.5,232.9L269.3,231.7L268.2,231.8L266.4,233.9L265.3,237.4L264.4,238.0L263.5,237.2L264.4,238.3L260.2,239.5L260.0,240.8L259.3,241.1L261.1,242.4L260.0,243.7L257.0,243.5L256.3,242.8L258.0,241.1L255.5,241.4L255.0,240.6L256.8,240.1L255.3,240.2L254.3,238.9L252.4,238.8L250.6,237.4L248.1,237.9L247.1,239.3L247.4,241.7L247.1,243.4L248.5,245.3L247.0,245.6L246.9,246.9L249.0,251.8L248.3,253.9L246.7,255.1L245.5,253.8L245.0,254.4L245.4,254.9L243.5,258.5L244.4,258.3L244.2,261.2L243.1,262.6L243.8,264.8L241.3,267.8L237.5,269.7L238.6,270.3L238.3,272.4L235.8,272.3L235.3,272.7L235.9,273.2L234.9,273.8L235.0,274.3L231.1,274.5L229.4,270.3L227.8,269.5L228.3,268.9L228.2,267.5L226.5,266.1L224.0,265.9L223.0,268.2L222.3,267.5L219.5,270.9L218.6,270.6L218.5,271.6L217.8,271.7L218.2,273.3L220.2,275.0L217.7,277.7L218.3,278.6L217.6,280.7L216.1,282.8L210.7,287.3L208.6,287.7L208.1,289.3L207.5,288.0L206.8,289.3L204.1,289.1L203.9,291.6L204.7,291.4L206.4,293.6L205.8,294.1L205.7,297.2L205.1,299.2L205.6,302.1L204.1,303.6L203.4,302.9L203.9,302.2L203.2,301.3L199.3,304.6L198.7,304.6L198.9,304.0L198.1,302.3L194.8,302.6L192.3,304.8L190.3,304.7L189.4,303.1L188.4,303.1L188.9,301.1L187.4,300.3L186.9,298.9L186.2,299.6L186.2,300.6L184.4,301.3L184.1,300.1L181.5,300.6L180.8,298.9L179.9,300.5L179.2,299.2L177.7,300.7L176.1,300.5L176.4,301.3L176.0,302.9L175.1,302.2L174.7,303.0L175.9,304.5L175.4,304.8L176.8,305.7L175.2,307.8L173.3,308.2L173.0,310.1L173.5,309.6L175.6,310.9L173.7,312.5L174.9,314.2L176.0,318.4L178.6,322.0L175.0,323.6L174.7,324.7L176.6,325.8L173.1,327.6L173.0,329.4L173.5,330.3L172.8,330.6L167.7,331.4L167.2,331.0L168.2,330.2L166.8,329.2L166.5,330.7L163.7,329.9L162.1,331.9L163.3,332.3L158.9,333.3L157.4,332.6L157.1,332.0L157.6,331.5L155.7,330.6L155.4,329.1L154.5,329.0L153.7,330.7L152.0,330.3L149.9,329.2L149.1,327.4L147.6,327.0L147.0,325.7L147.6,324.1L149.2,322.7L149.0,321.6L147.2,320.6L145.5,320.9L144.2,319.6L144.1,318.3L141.2,316.0L140.0,317.5L139.7,319.6L138.5,319.6L137.7,317.7L137.8,319.4L136.4,319.0L135.9,318.2L136.6,317.9L135.9,317.4L137.9,316.8L138.7,318.1L139.2,317.0L138.4,316.3L140.2,315.8L137.6,314.3L137.7,313.4L137.1,314.1L135.7,313.6L135.6,314.3L134.4,313.8L133.2,315.5L133.3,314.5L132.8,315.0L132.4,312.9L131.5,311.7L133.4,311.5L134.6,310.1L132.9,308.0L134.2,305.4L131.7,304.8L131.2,303.9L130.9,305.0L129.0,304.0L127.0,305.0L126.2,303.2L124.8,302.9L124.3,301.8L121.8,302.5L123.7,301.4L122.8,301.0L121.7,291.7L118.7,294.5L115.5,294.7L114.4,293.3L112.2,292.5L107.3,292.2L103.1,289.8L103.5,288.4L102.2,289.8L99.9,288.2L99.5,289.0L98.2,288.1L94.6,288.7L91.8,286.9L90.7,289.5L88.7,287.2L87.9,288.9L86.1,290.6L87.5,292.3L85.6,290.9L85.0,292.6L83.0,287.5L82.0,287.0L83.3,286.5L82.9,285.1L81.3,285.4L80.6,284.4L81.1,283.7L79.8,281.3L80.2,280.9L77.3,278.6L78.6,277.4L76.1,277.5L76.0,275.7L75.0,275.0L71.7,276.3L71.7,275.0L69.8,274.6L70.0,273.7L69.5,273.4L65.9,272.9L56.9,277.2L57.3,275.8L57.2,272.3L58.4,271.7L58.7,269.2L59.6,268.0L59.4,265.9L60.5,264.3L60.4,262.0L63.2,258.9L65.0,254.2L65.0,251.8L67.9,247.8L68.4,247.6L70.4,251.2L73.5,248.2L75.1,247.6L75.8,250.9L75.2,253.3L75.0,257.6L73.5,260.2L74.3,260.1L76.7,258.1L77.9,250.1L81.3,244.7L82.9,244.9L83.0,248.3L85.1,249.2L84.6,246.6L85.2,245.3L94.7,244.3L93.1,243.0L91.2,243.1L89.0,241.0L87.4,241.6L86.5,243.7L83.7,243.6L79.6,239.9L80.5,238.0L79.8,235.2L77.0,233.1L75.5,230.4L72.2,228.2L74.4,220.9L74.7,215.5L74.0,213.4L70.8,209.0L69.8,204.9L71.0,204.1L70.8,203.4L71.9,202.1L71.3,200.0L73.6,198.2L74.2,197.2L74.2,195.9L74.9,195.3L79.3,199.1L81.1,206.3L87.7,208.4L89.9,208.3L91.8,204.6L91.8,197.9L92.3,197.2L92.0,195.6L92.7,194.6L92.6,193.2L93.7,192.2L97.2,190.1L98.8,192.4L103.0,193.4L103.6,194.1L103.6,195.2L105.3,196.0L105.9,197.4L108.3,197.3L109.1,196.6L108.8,195.8L109.3,195.1L111.1,197.0L112.0,196.8L114.0,194.0L116.5,194.4L119.0,193.3L123.1,188.5L123.2,186.0L120.1,183.3L122.3,182.9L122.9,181.4L122.9,179.4L123.5,178.7L126.0,177.6L125.8,177.0L126.3,176.3L128.8,176.9L130.3,175.7L143.0,179.2L147.6,179.2L153.0,182.3L152.8,183.4L156.0,184.7L156.4,185.6L155.7,186.3L156.2,187.9L158.6,187.8L159.9,189.2L161.1,188.2L163.7,189.2L164.3,190.7L164.6,189.6L167.3,190.5L166.8,192.0L167.2,192.2L172.2,191.3L171.9,192.7L172.3,193.2L176.4,194.1L175.3,194.7L174.0,199.9L172.0,203.0L174.0,203.5L176.0,205.8L176.9,205.0L175.8,203.8L175.3,202.1L175.9,200.1L175.8,198.8L177.1,198.9L177.6,197.8L177.3,197.6L178.1,195.4L176.5,196.7L177.5,194.9L178.8,195.4L179.0,195.9L184.2,195.5L184.5,196.0L182.5,198.4L185.0,200.3L184.6,201.4L184.0,201.1L184.2,202.1L183.6,202.9L184.0,203.1L180.9,207.7L182.5,207.9L181.9,208.8L183.1,210.1L182.1,211.1L182.7,211.6L185.3,208.8L189.3,210.2L191.9,208.7L194.0,211.3L195.3,210.4L195.1,208.0L193.9,206.9L196.0,205.9L196.5,204.3L198.2,204.5L198.8,202.0L201.6,201.4L202.4,202.8L204.1,202.5L205.2,200.5L207.9,200.6L207.4,199.9L207.9,199.4L206.4,198.0L206.8,197.1L201.8,195.8L198.2,192.5L197.9,191.3L196.8,191.6L194.7,190.3L194.7,189.3L196.1,188.8L194.8,185.9L195.6,178.2L197.2,177.4L198.3,177.9L196.4,176.8L196.7,175.8L195.6,176.6L195.0,175.0L195.3,174.3L194.4,173.9L194.5,172.7L193.4,172.7L193.4,171.6L189.6,169.5L188.3,166.0L184.6,165.6L183.0,162.4L181.4,163.6L179.5,163.3L179.6,162.4L171.2,160.7L170.4,158.5L162.5,155.3L158.8,152.4L157.9,150.7L155.7,150.9L156.0,152.4L152.2,150.8L149.0,153.0L146.1,152.4L146.1,151.7L141.5,156.0L143.5,156.8L140.9,158.1L124.6,157.2L120.8,155.3L119.4,153.4L119.6,151.9L118.7,151.8L117.5,148.7L116.1,147.0L113.0,145.5L110.8,138.9L110.0,138.1L109.4,140.9L107.3,140.8L100.8,136.8L95.9,126.1L92.7,121.0L91.9,119.0L95.0,120.6L95.8,122.1L95.7,123.7L98.3,127.4L100.6,128.4L103.2,131.5L105.6,131.1L105.7,130.2L104.4,130.3L103.2,129.2L105.4,129.5L105.4,127.2L104.3,123.2L103.1,121.5L103.2,113.6L104.3,113.5L102.2,108.0L102.7,106.8L105.6,108.0L106.7,105.7L106.1,102.9L104.5,101.2L102.7,102.2L98.7,106.7L96.1,106.6L93.8,108.0L90.0,108.5L89.1,112.6L86.1,112.9L86.7,113.6L86.2,114.1L87.2,115.5L84.3,115.2L80.8,120.2L77.9,119.7L76.9,121.7L74.8,121.1L71.7,122.4L65.0,122.2L63.5,121.0L63.2,118.3L60.8,122.2L59.7,121.7L60.3,120.0L62.4,118.9ZM174.2,207.4L173.3,207.2L173.3,208.2L173.7,208.3L174.2,207.4ZM136.1,119.7L138.8,123.1L139.7,122.1L136.5,115.6L134.9,114.1L134.0,114.2L132.0,117.6L136.1,119.7ZM153.9,108.9L158.4,110.1L162.3,108.6L169.8,109.6L173.0,106.4L180.1,107.1L184.2,110.4L188.9,112.3L192.1,116.5L193.9,117.6L194.0,117.0L190.2,110.9L183.4,107.1L173.8,103.9L168.0,106.0L163.6,101.9L161.1,101.0L160.3,100.1L159.8,97.7L159.9,94.9L159.2,92.4L159.8,90.9L158.7,89.0L156.4,90.9L156.9,94.3L158.6,95.3L158.8,98.3L158.3,100.7L158.8,101.9L164.1,104.1L166.3,106.6L165.1,107.4L161.5,106.6L157.1,107.3L155.9,107.0L152.9,103.0L149.8,103.3L151.6,106.8L153.9,108.9ZM172.1,81.3L171.9,79.8L174.3,77.5L172.1,70.2L170.2,67.6L165.6,65.6L168.3,69.2L170.9,70.8L170.7,71.7L168.3,72.3L168.2,74.4L162.5,72.3L164.0,76.4L166.7,79.6L169.7,81.5L172.1,81.3ZM104.8,127.7L103.7,127.7L103.6,126.9L104.5,127.0L104.8,127.7ZM92.2,128.7L94.7,131.6L95.1,134.5L96.7,137.3L95.4,136.7L96.7,139.5L95.4,138.7L93.9,132.5L92.1,129.8L92.2,128.7ZM99.1,140.2L103.4,144.8L106.1,146.2L104.9,147.0L104.7,148.9L101.2,148.0L98.5,145.8L97.2,143.4L97.1,140.3L99.1,140.2ZM95.9,143.7L95.2,143.9L92.1,140.6L91.4,138.4L95.2,139.6L96.2,141.9L95.9,143.7ZM102.0,125.7L101.0,124.6L101.0,124.6L101.7,125.1L102.0,125.7ZM102.6,125.8L103.0,126.0L102.0,125.7L102.6,125.8ZM89.3,174.6L88.0,172.4L88.2,171.2L89.4,172.1L89.6,173.7L89.3,174.6ZM63.5,174.8L61.0,176.7L60.2,176.1L60.5,173.0L61.0,171.9L64.6,174.6L64.6,175.5L63.5,174.8ZM30.9,190.6L28.9,191.0L28.8,189.3L29.7,188.5L30.8,189.6L30.9,190.6ZM21.3,171.6L21.0,173.3L19.5,173.4L21.3,171.6ZM98.8,110.7L100.9,111.1L101.7,114.9L100.0,117.3L98.8,117.0L98.1,115.6L98.1,112.1L98.8,110.7ZM60.9,127.8L60.4,125.8L59.9,126.6L59.1,125.0L60.9,124.7L62.3,126.5L60.9,127.8ZM97.3,111.7L97.5,113.6L96.9,113.4L95.6,110.6L95.9,110.0L97.3,111.7ZM200.3,89.0L199.6,89.3L198.1,88.2L199.6,85.8L201.1,85.3L200.3,89.0Z" fill="var(--lo)" stroke="#4d7395" stroke-width=".7"/>
+<path d="M141.5,156.0L146.1,151.7L146.1,152.4L149.0,153.0L152.2,150.8L156.0,152.4L155.7,150.9L157.9,150.7L158.8,152.4L162.5,155.3L170.4,158.5L171.2,160.7L179.6,162.4L179.5,163.3L181.4,163.6L183.0,162.4L184.6,165.6L188.3,166.0L189.6,169.5L193.4,171.6L193.4,172.7L194.5,172.7L194.4,173.9L195.3,174.3L195.0,175.0L195.6,176.6L196.7,175.8L196.4,176.8L198.3,177.9L197.2,177.4L195.6,178.2L194.8,185.9L196.1,188.8L194.7,189.3L194.7,190.3L196.8,191.6L197.9,191.3L198.2,192.5L201.8,195.8L206.8,197.1L206.4,198.0L207.9,199.4L207.4,199.9L207.9,200.6L205.2,200.5L204.1,202.5L202.4,202.8L201.6,201.4L198.8,202.0L198.2,204.5L196.5,204.3L196.0,205.9L193.9,206.9L195.1,208.0L195.3,210.4L194.1,211.2L191.9,208.7L189.3,210.2L185.3,208.8L182.7,211.6L182.1,211.1L183.1,210.1L181.9,208.8L182.5,207.9L180.9,207.7L184.0,203.1L183.6,202.9L184.2,202.1L184.0,201.1L184.6,201.4L185.0,200.3L182.5,198.4L184.5,196.0L184.2,195.5L179.0,195.9L178.8,195.4L177.5,194.9L176.5,196.7L178.1,195.4L177.3,197.6L177.6,197.8L177.1,198.9L175.8,198.8L175.9,200.1L175.3,202.1L175.8,203.8L176.9,205.0L176.0,205.8L174.0,203.5L172.0,203.0L174.0,199.9L175.3,194.7L176.4,194.1L172.3,193.2L171.9,192.7L172.2,191.3L167.2,192.2L166.8,192.0L167.3,190.5L164.6,189.6L164.3,190.7L163.7,189.2L161.1,188.2L159.9,189.2L158.6,187.8L156.2,187.9L155.7,186.3L156.4,185.6L156.1,184.8L152.8,183.4L153.0,182.3L152.4,182.0L153.5,181.3L153.9,179.8L153.7,181.3L154.2,181.7L159.0,181.9L159.0,182.9L160.2,184.0L167.6,186.2L170.3,188.4L176.7,188.8L179.6,186.9L181.4,183.4L181.2,181.7L180.3,180.6L182.3,177.5L181.7,175.9L180.5,174.9L170.0,173.8L168.1,172.5L167.3,171.3L168.1,170.9L168.2,169.2L166.6,168.0L167.0,167.2L166.0,166.1L167.2,164.8L166.8,161.8L166.1,160.4L163.8,159.0L155.1,154.9L146.3,154.9L143.5,156.8L141.5,156.0ZM159.3,177.5L153.0,172.4L155.7,172.8L160.0,176.4L159.3,177.5ZM142.9,157.2L141.9,157.4L143.4,156.9L142.9,157.2ZM173.3,207.2L174.2,207.1L173.3,208.2L173.3,207.2ZM155.1,180.0L155.1,180.2L155.1,180.1L155.1,180.0Z" fill="#3a2a33" stroke="#8a5a6a" stroke-width=".4"/>
+<path d="M43.5,354.0L43.1,349.2L40.5,345.8L40.2,339.6L40.9,337.9L31.9,332.6L31.5,322.9L28.1,308.7L23.7,300.6L17.8,295.4L17.3,293.0L18.2,287.4L22.2,280.6L34.4,274.8L46.9,273.4L56.7,275.6L55.9,280.0L56.4,283.5L59.7,288.7L60.1,293.0L59.0,296.5L58.1,308.3L61.5,317.7L61.7,327.8L59.3,332.7L59.4,328.0L55.5,333.0L53.0,338.6L51.5,339.3L52.6,344.1L47.2,342.8L45.3,351.3L48.7,351.5L50.1,355.0L43.5,354.0ZM44.1,335.6L43.3,336.9L46.4,337.6L45.6,336.3L44.1,335.6ZM85.1,249.2L82.7,247.5L82.9,244.9L81.3,244.7L77.9,250.1L76.7,258.1L73.5,260.2L75.2,256.4L75.8,250.9L75.1,247.6L70.4,251.2L67.3,247.1L64.9,251.9L63.5,257.7L62.1,258.9L64.5,249.2L64.1,247.4L65.2,245.9L68.0,244.3L73.8,244.4L74.8,243.0L70.0,241.6L71.6,240.8L75.7,240.4L77.8,238.6L83.7,243.6L86.5,243.7L89.0,241.0L94.7,244.3L85.2,245.3L84.6,246.6L85.1,249.2ZM5.1,133.0L7.0,131.3L7.1,128.2L9.9,126.4L10.7,126.5L9.7,129.3L15.7,127.5L18.1,130.3L16.6,126.5L19.9,126.2L22.3,120.4L24.4,122.4L25.6,120.3L28.5,122.1L28.9,123.8L30.0,122.7L28.9,118.3L30.7,116.5L31.4,117.0L30.6,119.0L35.4,122.4L31.5,122.4L31.6,123.8L38.5,125.2L45.3,129.3L43.6,127.2L44.7,125.8L43.6,124.4L45.4,123.6L51.5,127.9L50.4,125.0L52.6,122.7L54.6,123.1L51.8,125.8L55.9,126.2L57.7,124.4L56.6,123.8L57.7,123.1L56.7,120.6L57.7,119.0L57.0,117.6L58.1,117.0L60.4,119.7L59.7,121.7L60.8,122.2L63.2,118.3L63.5,121.0L65.0,122.2L76.9,121.7L77.9,119.7L80.8,120.2L84.8,114.9L87.2,115.6L86.1,112.9L89.1,112.6L90.0,108.5L98.7,106.7L104.5,101.2L106.1,102.9L106.7,105.7L105.6,108.0L102.7,106.8L102.2,108.0L104.3,113.5L103.2,113.6L103.1,121.5L105.0,125.0L105.1,128.9L104.2,129.4L97.2,124.0L95.4,119.0L91.9,119.0L100.8,136.8L107.3,140.8L109.4,140.9L110.0,138.1L113.0,145.5L116.1,147.0L119.3,153.3L122.6,156.6L140.9,158.1L146.3,154.9L155.1,154.9L162.4,158.3L165.0,161.6L164.5,164.9L166.6,168.4L167.4,172.0L170.0,173.8L180.5,174.9L182.3,177.5L180.3,180.6L181.2,181.7L180.8,184.3L178.1,188.2L163.1,183.2L160.2,181.0L128.1,174.7L124.5,177.0L120.7,182.0L119.0,182.0L121.7,186.3L118.8,191.9L114.2,193.3L111.6,196.3L108.3,195.0L105.9,196.3L96.8,189.0L93.8,189.8L91.4,193.7L90.9,204.2L88.8,208.4L81.2,205.9L78.0,197.4L74.3,195.1L72.9,196.0L70.4,199.2L69.7,204.7L73.6,217.2L72.8,222.2L69.2,230.3L65.7,233.5L40.5,229.8L16.9,230.0L11.3,227.3L5.1,220.9L0.0,219.1L0.0,134.1L2.6,132.3L0.0,129.8L5.1,133.0ZM98.1,112.1L98.8,117.0L100.0,117.3L101.7,114.9L100.2,110.5L98.1,112.1ZM152.9,172.5L159.3,177.5L160.0,176.4L155.7,172.8L152.9,172.5ZM60.2,176.1L61.0,176.7L64.6,174.6L61.0,171.9L60.2,176.1ZM17.5,165.0L18.8,172.4L21.0,173.2L20.9,170.2L17.5,165.0ZM99.0,140.1L97.1,140.3L97.2,143.4L98.5,145.8L104.7,148.9L106.1,146.2L99.0,140.1ZM91.4,138.4L92.1,140.6L95.9,143.7L96.2,141.9L95.2,139.6L91.4,138.4ZM30.8,189.6L29.7,188.5L28.7,190.1L30.2,191.5L30.8,189.6ZM88.2,172.1L88.7,174.2L89.5,174.3L89.4,172.1L88.2,172.1ZM35.5,147.3L35.9,146.4L34.9,146.7L35.5,147.3ZM9.0,140.7L8.0,137.8L7.2,138.5L9.0,140.7ZM23.2,137.4L23.7,134.8L21.1,134.0L22.0,137.0L23.2,137.4ZM92.2,128.5L95.4,138.7L96.7,139.5L95.4,136.7L96.8,136.9L94.5,130.9L92.2,128.5ZM62.3,126.5L60.9,124.7L59.1,125.0L59.9,126.6L60.4,125.8L60.9,127.8L62.3,126.5ZM104.8,128.0L98.7,121.7L98.3,122.8L104.8,128.0ZM97.5,113.6L95.9,110.0L95.6,110.6L96.9,113.4L97.5,113.6ZM3.3,114.4L0.0,115.0L0.0,111.6L3.0,109.8L5.0,111.0L7.7,117.6L3.3,114.4ZM44.7,80.5L44.0,78.5L40.0,78.2L39.2,74.8L38.3,74.4L35.4,77.2L37.3,71.3L38.5,70.4L40.9,73.8L40.5,76.1L41.7,77.3L47.9,77.4L52.6,74.5L53.7,77.2L54.4,72.0L57.7,71.7L55.7,69.2L54.9,69.0L54.9,70.3L52.9,68.7L52.5,67.1L54.9,67.9L56.2,66.7L60.1,68.2L59.0,69.6L62.4,74.7L63.8,75.1L62.9,76.7L55.5,80.1L50.9,80.9L48.3,77.9L47.2,78.7L47.2,82.0L46.0,79.9L44.7,80.5ZM9.4,57.2L8.5,57.3L8.6,59.0L9.9,65.3L6.1,65.8L5.2,60.4L1.8,58.0L3.5,56.6L0.0,53.6L0.0,49.9L2.5,50.4L3.5,48.4L5.9,48.4L4.9,51.8L7.4,50.7L9.1,47.4L9.2,43.7L7.0,41.6L4.7,41.9L3.5,38.4L0.0,35.9L0.0,32.6L2.1,31.0L2.5,28.1L1.8,25.5L4.2,25.8L5.4,18.0L0.8,10.8L1.3,9.6L0.8,5.2L4.6,12.1L6.3,12.7L2.8,13.4L6.4,17.6L6.4,24.9L4.5,28.5L4.2,31.3L8.4,30.1L19.3,34.7L17.2,34.9L16.6,38.1L15.2,36.2L15.6,34.0L2.8,32.3L1.2,33.4L6.1,36.7L6.8,39.2L11.5,44.9L9.2,49.7L8.5,52.7L9.0,54.6L9.8,52.4L11.5,52.0L10.9,57.3L12.7,58.7L12.1,59.4L15.2,61.0L17.1,59.6L17.7,62.7L12.6,63.8L9.4,57.2ZM112.5,14.8L114.2,12.7L113.8,14.9L115.2,15.5L112.5,14.8ZM20.9,9.4L20.5,4.7L19.8,4.5L17.9,6.7L19.0,8.6L15.5,8.4L11.8,5.2L11.6,3.2L10.1,3.2L10.2,6.9L9.4,7.4L3.9,3.2L4.9,6.2L10.4,11.3L12.4,12.1L11.2,8.3L13.7,9.5L13.5,12.1L15.2,15.5L13.1,16.1L15.6,17.5L12.8,19.6L10.1,15.5L11.1,18.9L9.8,19.7L8.5,18.6L8.8,12.9L5.7,10.3L2.5,4.3L0.5,3.2L0.0,0.0L15.9,0.3L17.0,4.4L17.6,3.2L21.5,3.7L22.7,7.3L21.7,7.9L22.4,10.0L20.9,9.4ZM70.3,67.3L68.3,66.9L66.5,68.8L65.2,67.6L66.9,64.9L66.4,63.7L65.0,63.8L62.8,60.4L60.4,59.4L63.7,59.0L65.5,56.2L69.2,54.6L74.4,56.2L78.5,61.6L83.0,59.4L82.0,57.2L77.0,56.8L75.5,53.2L72.7,51.3L72.0,47.4L63.8,49.1L62.3,51.1L52.9,49.1L54.7,51.4L53.2,55.3L44.0,52.5L43.9,49.4L43.3,49.1L43.6,51.1L42.8,50.9L41.6,48.4L39.2,50.4L39.8,47.8L41.3,46.9L44.7,47.7L38.8,41.6L36.4,40.9L36.4,39.5L35.8,40.8L36.1,42.9L32.0,42.9L34.0,41.6L33.3,38.8L34.3,37.4L32.3,36.7L32.9,35.5L37.1,33.4L36.4,32.6L38.1,31.3L37.0,29.5L35.4,29.9L35.8,31.3L35.1,31.4L33.3,30.6L33.7,29.2L30.9,28.5L32.4,25.4L34.0,26.5L34.7,24.4L39.2,29.2L38.8,27.5L44.3,28.5L43.4,26.4L36.3,24.1L33.9,21.3L34.1,17.1L33.3,15.5L34.2,13.8L34.3,10.0L33.7,9.1L36.3,6.3L37.8,6.7L37.8,8.6L35.4,12.7L36.9,15.1L37.8,11.7L39.2,12.7L34.7,21.6L40.8,24.1L46.4,23.7L44.3,21.6L45.0,20.3L41.2,19.6L43.9,18.5L43.3,10.0L45.7,12.1L44.5,15.0L45.0,17.9L48.5,18.4L53.2,16.1L56.6,12.7L51.6,13.4L49.8,11.8L54.6,10.0L57.7,10.8L60.1,5.2L56.8,4.6L57.0,3.2L54.1,0.0L56.4,1.3L61.1,0.0L60.4,2.4L61.6,4.9L64.0,4.5L66.3,7.9L65.2,7.9L67.2,9.6L65.2,13.4L66.6,12.7L67.5,16.4L70.8,20.5L71.7,26.5L74.5,25.1L74.8,22.3L76.5,22.3L76.0,20.0L77.2,18.2L79.0,23.3L79.9,21.9L81.7,17.5L80.6,16.8L83.0,10.0L83.0,1.8L81.3,2.4L82.9,0.0L90.2,1.1L90.2,0.0L91.6,0.0L92.2,1.3L92.6,0.0L140.5,0.0L139.2,3.2L141.6,5.2L135.1,6.1L136.5,8.6L132.4,12.4L132.0,13.4L134.1,13.4L132.6,14.8L127.2,12.7L127.6,14.1L125.2,13.4L126.2,14.9L125.2,15.2L122.1,13.4L126.2,18.2L125.2,18.8L122.1,17.5L119.4,14.1L108.7,6.0L106.1,6.1L105.9,10.9L105.3,11.4L103.3,7.9L103.4,10.4L102.6,11.1L99.8,10.8L100.9,14.9L103.6,14.1L103.3,12.7L108.0,12.9L112.8,17.5L108.7,15.3L104.3,16.1L103.1,18.0L105.0,19.6L103.3,21.0L105.3,21.6L102.9,24.0L104.4,23.6L105.6,25.5L105.3,27.1L103.5,28.7L98.7,25.0L96.7,25.1L98.4,27.1L98.4,29.9L99.5,31.9L98.0,34.6L87.5,35.1L87.3,37.7L93.7,38.1L90.9,40.4L85.2,38.6L84.9,39.7L87.3,42.5L92.6,43.6L97.7,39.5L97.7,41.6L99.2,40.1L103.9,40.2L102.6,37.4L103.5,37.8L106.7,41.8L109.4,42.9L109.8,44.5L113.3,46.3L114.2,48.1L113.2,52.4L95.5,62.3L89.8,63.7L86.1,67.6L76.4,69.1L72.7,67.9L72.3,66.3L73.8,66.2L70.0,64.5L69.3,65.6L70.3,67.3ZM100.2,54.3L103.9,53.2L100.9,50.4L98.0,50.9L100.2,54.3ZM97.1,31.3L92.9,24.4L90.5,23.7L89.4,24.3L89.5,25.8L87.8,25.1L88.8,28.5L87.1,30.4L80.3,29.2L79.3,29.9L80.7,29.9L81.0,34.0L83.5,35.9L84.5,35.1L84.4,33.4L91.1,33.4L97.1,31.3ZM84.0,14.1L86.5,10.8L88.0,14.2L97.1,12.7L95.3,7.4L92.6,5.2L95.0,3.2L90.2,4.5L91.6,6.7L91.6,8.6L89.9,9.3L88.8,7.9L89.2,3.2L85.3,1.8L84.1,2.9L84.6,6.6L83.7,10.8L85.1,11.4L84.0,14.1ZM86.5,21.6L88.2,23.0L89.5,18.9L91.6,20.9L93.7,16.8L89.2,16.1L83.3,19.7L81.3,23.7L84.0,22.3L84.5,23.7L86.5,21.6ZM62.3,23.9L60.8,21.6L57.4,20.6L55.6,21.6L55.8,25.5L57.9,26.1L58.7,27.1L57.7,27.9L59.4,29.9L55.9,29.9L54.6,27.3L51.5,28.5L48.9,26.5L45.0,27.1L47.0,29.2L60.1,31.9L55.6,34.7L62.5,34.0L66.0,29.6L64.2,26.5L68.6,27.1L67.3,22.2L62.3,23.9ZM52.0,40.5L52.5,38.8L51.8,36.7L46.4,36.1L46.7,34.7L42.6,32.4L39.4,32.6L35.0,35.4L40.6,39.1L47.8,40.2L49.1,42.2L43.3,40.2L42.0,41.5L49.9,48.9L52.9,46.3L55.9,47.7L53.9,46.3L54.1,44.6L52.9,42.9L53.6,41.6L52.0,40.5ZM146.3,0.0L145.4,0.7L144.5,0.0L146.3,0.0ZM143.7,0.0L141.9,3.2L140.6,0.0L143.7,0.0ZM241.7,355.0L221.3,355.0L216.6,352.0L211.9,352.8L219.2,345.9L220.7,341.7L223.2,342.8L228.8,340.0L233.2,333.3L235.2,323.1L236.2,329.7L238.3,333.2L240.8,332.2L245.1,334.3L246.4,336.2L245.1,336.2L245.5,337.8L247.5,339.2L251.3,334.2L251.4,336.6L253.3,337.4L252.6,341.0L251.4,339.0L250.6,339.9L255.0,355.0L245.8,350.8L241.7,355.0ZM132.0,117.6L134.9,114.1L139.7,122.1L138.8,123.1L136.1,119.7L132.0,117.6ZM150.2,103.9L152.9,103.0L157.1,107.3L166.3,106.6L164.1,104.1L158.8,101.9L158.6,95.3L156.9,94.3L156.4,90.9L158.7,89.0L159.8,90.9L159.2,92.4L159.8,97.7L161.1,101.0L168.0,106.0L173.8,103.9L183.4,107.1L190.2,110.9L194.0,117.0L192.1,116.5L188.9,112.3L180.1,107.1L173.0,106.4L169.8,109.6L162.3,108.6L156.2,109.9L152.2,107.7L150.2,103.9ZM183.1,42.9L179.7,41.6L182.4,40.2L177.2,39.5L181.0,35.0L180.3,32.6L182.4,29.6L187.5,29.9L181.9,26.9L181.4,22.3L186.7,23.4L190.8,26.2L194.4,25.8L192.6,21.6L196.0,22.8L198.1,21.0L202.3,20.3L198.0,16.5L197.9,14.8L199.8,14.8L200.4,12.5L209.0,0.0L214.5,0.0L213.2,1.1L221.2,2.7L223.1,5.5L223.2,11.1L225.6,13.7L227.9,13.8L228.3,11.2L231.7,11.4L231.4,9.4L232.4,8.6L234.9,15.1L235.9,15.5L236.9,12.7L236.2,10.8L238.9,12.7L246.1,22.3L248.8,30.9L251.3,34.4L252.6,35.1L252.6,33.4L250.2,29.9L249.9,26.4L256.5,35.8L262.8,39.1L265.6,43.8L295.4,61.3L299.1,69.0L299.0,75.2L301.5,75.4L302.2,79.0L310.3,88.9L310.9,91.2L310.2,100.4L310.7,102.8L316.6,106.6L317.7,109.3L317.4,112.1L311.1,123.5L309.2,129.2L308.8,124.4L308.1,123.7L303.9,120.6L300.1,120.5L299.3,123.1L299.7,125.0L303.6,131.0L304.3,134.7L302.3,138.9L298.9,139.8L301.3,148.6L301.0,151.2L298.5,155.9L294.9,158.5L284.6,161.6L281.9,159.7L278.2,153.4L276.3,153.9L272.5,151.0L256.8,149.1L256.2,151.5L249.4,158.3L248.5,161.5L250.3,160.3L250.3,162.1L247.3,165.9L246.4,169.7L248.9,177.0L248.5,179.9L246.9,182.3L241.4,184.9L239.3,184.4L237.5,181.0L236.2,180.6L229.3,183.4L223.6,181.7L222.1,179.9L224.9,178.6L225.4,176.2L228.1,173.1L227.5,170.9L224.4,168.1L225.9,162.1L225.3,159.8L219.5,154.4L212.9,131.5L211.2,128.5L209.8,131.0L208.5,129.9L208.1,127.1L208.8,124.4L206.4,121.3L205.3,117.0L196.7,112.0L196.4,107.7L194.7,102.2L196.8,100.8L196.3,91.5L191.6,88.2L193.3,86.1L181.7,70.6L164.8,58.5L159.8,53.2L165.6,54.3L168.8,58.8L171.4,59.4L169.4,53.9L165.1,52.8L163.9,51.8L165.6,51.8L164.9,50.6L161.8,49.1L163.1,48.5L164.5,44.3L165.5,44.3L173.4,51.3L175.5,49.1L174.1,47.6L174.6,44.2L181.9,44.9L183.1,42.9ZM261.0,44.7L264.3,44.9L261.9,43.6L260.1,39.9L255.4,36.9L253.3,37.4L261.0,44.7ZM253.0,43.6L251.3,40.1L252.3,38.8L248.9,35.5L246.9,35.6L246.4,37.4L247.3,40.2L252.2,44.8L253.0,43.6ZM219.0,35.4L221.3,33.9L219.9,33.1L214.3,36.1L215.6,38.4L217.8,39.3L219.4,38.4L219.0,35.4ZM215.0,4.5L213.6,3.4L212.5,5.2L213.7,8.4L215.6,10.0L215.0,4.5ZM205.7,8.9L212.0,12.7L210.5,8.3L208.8,6.7L210.5,6.7L209.8,4.6L210.1,1.8L207.3,4.7L205.7,8.9ZM202.5,18.5L204.3,18.9L200.9,16.1L202.5,18.5ZM201.1,85.3L199.6,85.8L198.1,88.2L200.3,89.0L201.1,85.3ZM197.5,23.0L200.1,24.6L200.9,23.0L197.5,23.0ZM186.9,26.5L188.4,28.2L190.2,28.5L189.2,27.1L186.9,26.5ZM181.7,36.7L183.0,37.5L187.5,36.1L183.1,35.2L181.7,36.7ZM169.0,51.1L166.6,48.8L165.6,48.4L167.0,50.8L169.0,51.1ZM164.0,76.4L162.5,72.3L168.2,74.4L168.3,72.3L170.9,70.8L165.6,65.6L170.2,67.6L172.1,70.2L174.3,77.5L171.9,79.8L172.1,81.3L169.7,81.5L164.0,76.4ZM209.8,4.5L209.8,4.6L209.8,4.5L209.8,4.5ZM458.9,83.6L450.9,85.4L448.0,84.2L444.7,79.9L444.5,77.9L445.6,76.6L444.4,73.7L438.4,69.1L433.4,74.4L431.2,72.5L426.2,75.4L424.6,75.1L427.2,71.6L425.4,69.1L418.1,68.2L416.8,66.0L414.0,65.7L416.0,69.6L411.3,73.0L411.7,70.9L409.9,67.3L410.2,65.1L408.6,62.9L409.3,60.6L410.6,60.0L410.5,54.4L413.0,51.8L417.8,55.3L422.8,55.1L424.0,52.5L428.1,56.6L432.9,58.0L431.3,58.2L430.8,60.7L425.5,57.0L423.6,57.2L421.3,61.7L429.1,70.3L434.5,66.3L436.3,66.5L441.4,68.5L445.0,72.9L447.8,73.9L451.4,69.2L452.0,66.0L454.6,62.2L454.0,59.8L450.0,55.9L450.6,52.6L449.8,49.4L448.0,47.7L447.4,43.9L443.7,38.1L438.7,36.7L436.8,31.6L432.0,26.7L424.8,24.4L422.9,25.5L422.2,25.1L422.7,22.5L421.4,20.9L415.5,21.9L411.3,17.8L406.2,16.8L403.7,10.8L401.0,9.3L394.5,0.0L470.0,0.0L470.0,76.5L466.6,79.5L460.3,80.5L462.7,81.3L460.9,82.7L467.5,82.7L466.1,86.8L463.8,89.1L462.2,89.0L460.3,86.1L457.2,87.4L458.9,83.6ZM176.3,0.1L175.9,1.1L177.1,3.6L176.9,5.2L173.5,2.4L172.7,4.3L174.2,5.9L172.6,6.3L170.8,4.5L171.3,0.0L176.3,0.1ZM167.4,0.0L165.1,1.5L163.9,0.0L167.4,0.0Z" fill="var(--water)"/>
+<text class="wl" x="22" y="200">Gulf of Finland</text>
+<text class="wl" x="232" y="100">Lake</text><text class="wl" x="232" y="111">Ladoga</text>
+<text class="wl" x="420" y="50">Lake Onega</text>
+<text class="ml" x="176" y="214" style="font-size:6px">St Petersburg</text>
+<text class="ml" x="22" y="296">ESTONIA</text>
+<text class="ml" x="20" y="40">FINLAND</text>
+<path id="line" fill="none" stroke="#e8b44a" stroke-width="1.8" stroke-dasharray="4 3" stroke-linejoin="round"/>
+<g id="mks"></g><circle id="trav" r="3.2" cx="0" cy="0"/>
+</svg>
+<div class="lg">Dashed line: route order</div>
+</div>
+<ol class="stops" id="stops">
+<li class="stop" id="s1" data-lat="60.001" data-lon="32.2955" data-dx="10" data-dy="3" data-mx="0" data-my="0" data-name="Staraya Ladoga">
+<img src="img/r01.jpg" alt="Staraya Ladoga Fortress" loading="lazy">
+<div class="in"><div class="meta"><span class="num">1</span>Volkhov district · 9th–16th centuries</div>
+<h3>Staraya Ladoga Fortress</h3><p class="d">The fortress stands on a cape where the Ladozhka river flows into the Volkhov. The first stone walls appeared here around the turn of the 10th century and are linked with Prince Oleg. The present walls and towers were built by Novgorod in the late 15th and early 16th centuries, when artillery spread in warfare.</p><p class="d">Inside stands the 12th-century Church of St George with pre-Mongol frescoes, and the Staraya Ladoga Museum-Reserve shows archaeological finds.</p>
+<div class="sig"><b>Why it matters for the region and Russia.</b> <span class="d">Ladoga was one of the first capitals of Rus: according to the chronicle, Rurik began to rule here. The fortress locked the route “from the Varangians to the Greeks” from the Baltic along the Volkhov to Novgorod and Kyiv. The defence of the North-West, and our route, begin here.</span></div>
+<button class="listen" type="button" data-play="s01" data-name="1. Staraya Ladoga Fortress">▶ Listen to the audio guide</button>
+<p class="cr">Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Fortress_Of_Staraya_Ladoga._Fortress_wall.jpg">Александр Байдуков</a>, CC BY-SA 4.0</p></div></li><li class="go"><b>Next →</b> Down the Volkhov to Lake Ladoga and along its southern shore to the source of the Neva, the second key to this waterway.</li>
+<li class="stop" id="s2" data-lat="59.9536" data-lon="31.0389" data-dx="-10" data-dy="-6" data-mx="0" data-my="0" data-name="Oreshek">
+<img src="img/r02.jpg" alt="Oreshek Fortress (Shlisselburg)" loading="lazy">
+<div class="in"><div class="meta"><span class="num">2</span>Kirovsk district · founded 1323</div>
+<h3>Oreshek Fortress (Shlisselburg)</h3><p class="d">The fortress was built by Prince Yury Danilovich of Novgorod, grandson of Alexander Nevsky, on Orekhovy Island at the source of the Neva. In 1323 the Treaty of Oreshek, the first treaty between Rus and Sweden, set the border on the Karelian Isthmus.</p><p class="d">In 1612 the Swedes captured it and named it Nöteborg. On 11 October 1702 Peter the Great stormed it and named it Shlisselburg, the “key town”. Later it became a political prison for Decembrists and members of Narodnaya Volya; Alexander Ulyanov was executed here. In 1941–1943 a small garrison held the fortress for 500 days and kept the enemy off the right bank of the Neva.</p>
+<div class="sig"><b>Why it matters for the region and Russia.</b> <span class="d">Oreshek changed the fate of the North-West three times: the first peace with Sweden, the “key” to the Baltic in the Great Northern War, and a symbol of resilience in the Second World War.</span></div>
+<button class="listen" type="button" data-play="s02" data-name="2. Oreshek Fortress (Shlisselburg)">▶ Listen to the audio guide</button>
+<p class="cr">Photo: <a href="https://commons.wikimedia.org/wiki/File:Fortress_Oreshek.jpg">Veikia</a>, CC BY-SA 3.0</p></div></li><li class="go"><b>Next →</b> 15 km down the Neva lies the place where in the 20th century the river again became a line of defence.</li>
+<li class="stop" id="s3" data-lat="59.833" data-lon="30.99" data-dx="10" data-dy="6" data-mx="0" data-my="0" data-name="Nevsky Pyatachok">
+<img src="img/r03.jpg" alt="Nevsky Pyatachok" loading="lazy">
+<div class="in"><div class="meta"><span class="num">3</span>Kirovsk district · 1941–1943</div>
+<h3>Nevsky Pyatachok</h3><p class="d">A bridgehead on the left bank of the Neva near Moskovskaya Dubrovka, about 2 km long and a few hundred metres deep. Soviet troops held it from September 1941 to spring 1942 and again in autumn 1942, trying to break the siege of Leningrad towards the Volkhov Front.</p><p class="d">The ground here is literally mixed with metal. Today the site is a memorial with commemorative stones, and nearby in Kirovsk the Breakthrough panorama museum tells the story of Operation Iskra in 1943.</p>
+<div class="sig"><b>Why it matters for the region and Russia.</b> <span class="d">The bloodiest sector of the defence of Leningrad. The Pyatachok shows that a “stone shield” is not only walls but people who held the line with their lives.</span></div>
+<button class="listen" type="button" data-play="s03" data-name="3. Nevsky Pyatachok">▶ Listen to the audio guide</button>
+<p class="cr">Photo: <a href="https://commons.wikimedia.org/wiki/File:Pyatachok_9.jpg">13243546A</a>, CC BY-SA 4.0</p></div></li><li class="go"><b>Next →</b> Across the Neva and north along the western shore of Ladoga to the Karelian Isthmus, where the border with Sweden ran for centuries.</li>
+<li class="stop" id="s4" data-lat="61.0335" data-lon="30.1225" data-dx="10" data-dy="3" data-mx="0" data-my="0" data-name="Korela">
+<img src="img/r04.jpg" alt="Korela Fortress (Priozersk)" loading="lazy">
+<div class="in"><div class="meta"><span class="num">4</span>Priozersk district · 1310 and later</div>
+<h3>Korela Fortress (Priozersk)</h3><p class="d">Novgorod built the fortress in 1310 on an island at the mouth of the Vuoksa, which flows into Ladoga. It protected the lands of the Karelians, Novgorod’s allies. In the 16th–17th centuries it passed to the Swedes several times, who called it Kexholm, and in 1710 it returned to Russia.</p><p class="d">In the 18th century the family of Yemelyan Pugachev was held in its Round Tower. Today it is a museum of Karelian life and the history of the borderland.</p>
+<div class="sig"><b>Why it matters for the region and Russia.</b> <span class="d">Korela covered the northern entrance to Ladoga along the Vuoksa. Its story shows how long Russia and Sweden fought for the Karelian Isthmus.</span></div>
+<button class="listen" type="button" data-play="s04" data-name="4. Korela Fortress (Priozersk)">▶ Listen to the audio guide</button>
+<p class="cr">Photo: <a href="https://commons.wikimedia.org/wiki/File:4300-1._Priozersk._Korela_fortress.jpg">GAlexandrova</a>, CC BY-SA 4.0</p></div></li><li class="go"><b>Next →</b> West along the Vuoksa to Vyborg Bay, to the main Swedish stronghold of the region.</li>
+<li class="stop" id="s5" data-lat="60.7136" data-lon="28.7286" data-dx="10" data-dy="-6" data-mx="6" data-my="-5" data-name="Vyborg Castle">
+<img src="img/r05.jpg" alt="Vyborg Castle" loading="lazy">
+<div class="in"><div class="meta"><span class="num">5</span>Vyborg district · founded 1293</div>
+<h3>Vyborg Castle</h3><p class="d">The castle was founded by the Swedish marshal Torgils Knutsson during the Third Swedish Crusade against the Karelians. Its main tower of St Olaf, about 50 m high, is visible from afar. Novgorod besieged Vyborg many times, but only Peter the Great took it, in 1710, after a long siege.</p><p class="d">It is the only surviving medieval castle of Western European type in Russia. It houses the Vyborg Castle Museum-Reserve, and the town hosts historical festivals.</p>
+<div class="sig"><b>Why it matters for the region and Russia.</b> <span class="d">With Vyborg taken, Peter said, St Petersburg gained a “strong pillow”: the northern approaches to the new capital were closed.</span></div>
+<button class="listen" type="button" data-play="s05" data-name="5. Vyborg Castle">▶ Listen to the audio guide</button>
+<p class="cr">Photo: <a href="https://commons.wikimedia.org/wiki/File:Vyborg_06-2012_Castle_06.jpg">A.Savin</a>, CC BY-SA 3.0</p></div></li><li class="go"><b>Next →</b> From the castle across the strait to the bastions that Russian engineers built to defend the town.</li>
+<li class="stop" id="s6" data-lat="60.718" data-lon="28.715" data-dx="-10" data-dy="6" data-mx="-5" data-my="5" data-name="Anna Fortifications">
+<img src="img/r06.jpg" alt="Anna Fortifications (Vyborg)" loading="lazy">
+<div class="in"><div class="meta"><span class="num">6</span>Vyborg district · 1730s–1740s</div>
+<h3>Anna Fortifications (Vyborg)</h3><p class="d">A bastion fortress on the Tverdysh peninsula, named after Empress Anna Ioannovna. Russian military engineers built it to cover Vyborg from the west, facing the new Swedish border. The ramparts, bastions and Friedrichsham Gate survive almost intact.</p><p class="d">Later the fortifications served as barracks; today it is one of the most atmospheric places in Vyborg, with views of the castle and the bay.</p>
+<div class="sig"><b>Why it matters for the region and Russia.</b> <span class="d">The first fortress on the route built by Russia to defend its new border after the Great Northern War. It shows the shift from medieval walls to modern fortification.</span></div>
+<button class="listen" type="button" data-play="s06" data-name="6. Anna Fortifications (Vyborg)">▶ Listen to the audio guide</button>
+<p class="cr">Photo: <a href="https://commons.wikimedia.org/wiki/File:Крепость_Корона_Санкт-Анна_(Анненкрон)_о._Твердыш,_Выборг_Krepost&#x27;_Korona_Sankt-Anna_(Annenkron)_o._Tverdysh,_Vyborg_(11).jpg">Denis Tanaev</a>, CC BY-SA 4.0</p></div></li><li class="go"><b>Next →</b> South-east along the northern shore of the Gulf of Finland, to the sea approaches to Kronstadt and St Petersburg.</li>
+<li class="stop" id="s7" data-lat="60.19" data-lon="29.1" data-dx="10" data-dy="-4" data-mx="0" data-my="0" data-name="Fort Ino">
+<img src="img/r07.jpg" alt="Fort Ino" loading="lazy">
+<div class="in"><div class="meta"><span class="num">7</span>Vyborg district · 1909–1916</div>
+<h3>Fort Ino</h3><p class="d">The fort was built on Cape Ino as part of Emperor Peter the Great’s Naval Fortress, created after the defeat in the Russo-Japanese War. Its heavy guns, together with the batteries of Krasnaya Gorka on the opposite shore, closed the Gulf of Finland.</p><p class="d">After 1918 the fort ended up on Finnish territory and was soon destroyed. Today its concrete casemates lie in ruins in the forest on the shore, a monument of military engineering.</p>
+<div class="sig"><b>Why it matters for the region and Russia.</b> <span class="d">Ino shows how defence changed in the 20th century: fortress walls gave way to coastal batteries protecting a whole sea capital.</span></div>
+<button class="listen" type="button" data-play="s07" data-name="7. Fort Ino">▶ Listen to the audio guide</button>
+<p class="cr">Photo: <a href="https://commons.wikimedia.org/wiki/File:Форт_Ино9.JPG">Пётр Иванов</a>, CC0</p></div></li><li class="go"><b>Next →</b> Across the gulf to the southern shore, to the twin fort that went down in the history of two wars.</li>
+<li class="stop" id="s8" data-lat="59.967" data-lon="29.35" data-dx="10" data-dy="5" data-mx="0" data-my="0" data-name="Krasnaya Gorka">
+<img src="img/r08.jpg" alt="Krasnaya Gorka Fort" loading="lazy">
+<div class="in"><div class="meta"><span class="num">8</span>Lomonosov district · 1909–1915</div>
+<h3>Krasnaya Gorka Fort</h3><p class="d">The fort near Lebyazhye was the most powerful on the southern shore of the Gulf of Finland: its 305 mm guns fired more than 20 km. In June 1919 the garrison rose against Soviet power; the mutiny was put down within days.</p><p class="d">In the Second World War the fort was the backbone of the Oranienbaum bridgehead: its batteries kept the enemy from Kronstadt and helped lift the siege in January 1944.</p>
+<div class="sig"><b>Why it matters for the region and Russia.</b> <span class="d">Krasnaya Gorka is an example of a fortress built for one war that defended Leningrad in another.</span></div>
+<button class="listen" type="button" data-play="s08" data-name="8. Krasnaya Gorka Fort">▶ Listen to the audio guide</button>
+<p class="cr">Photo: <a href="https://commons.wikimedia.org/wiki/File:TM-3-12,_Krasnaya_Gorka_fort_3.JPG">Harveyqs</a>, CC BY-SA 4.0</p></div></li><li class="go"><b>Next →</b> Inland into the Izhora land to the south-west, to an ancient Novgorod fortress on a hill.</li>
+<li class="stop" id="s9" data-lat="59.709" data-lon="29.03" data-dx="10" data-dy="3" data-mx="0" data-my="0" data-name="Koporye">
+<img src="img/r09.jpg" alt="Koporye Fortress" loading="lazy">
+<div class="in"><div class="meta"><span class="num">9</span>Lomonosov district · 1240 – 16th century</div>
+<h3>Koporye Fortress</h3><p class="d">The first wooden fort here was built by the Livonian knights in 1240. In 1241 Alexander Nevsky took and destroyed it. In 1280 his son Dmitry built a stone fortress; the present walls and towers date from the 16th century.</p><p class="d">Koporye stands on a steep cliff, with a stone bridge leading to its gate. It is one of the most picturesque fortresses of the North-West and a monument of federal importance.</p>
+<div class="sig"><b>Why it matters for the region and Russia.</b> <span class="d">Koporye is linked to Alexander Nevsky and defended Novgorod’s lands from the Livonian Order: the southern, “knightly” front of Rus.</span></div>
+<button class="listen" type="button" data-play="s09" data-name="9. Koporye Fortress">▶ Listen to the audio guide</button>
+<p class="cr">Photo: <a href="https://commons.wikimedia.org/wiki/File:Крепость_Копорье_160503.jpg">Grigorius m</a>, CC BY-SA 4.0</p></div></li><li class="go"><b>Next →</b> West to the Luga River, where Novgorod set up another outpost against Livonia.</li>
+<li class="stop" id="s10" data-lat="59.3746" data-lon="28.6104" data-dx="6" data-dy="12" data-mx="0" data-my="0" data-name="Yam (Kingisepp)">
+<img src="img/r10.jpg" alt="Yam Fortress (Kingisepp)" loading="lazy">
+<div class="in"><div class="meta"><span class="num">10</span>Kingisepp district · founded 1384</div>
+<h3>Yam Fortress (Kingisepp)</h3><p class="d">Novgorod built the Yam fortress on the Luga in just 33 days. It covered the road to Novgorod from the Livonians and Swedes. In 1703 Peter’s troops took it, and the town became Yamburg; in 1922 it was renamed Kingisepp.</p><p class="d">The walls were dismantled in the 18th century, but the earthen ramparts remain. Next to them stands the majestic St Catherine’s Cathedral, built under Catherine the Great.</p>
+<div class="sig"><b>Why it matters for the region and Russia.</b> <span class="d">Yam shows how a border fortress becomes an ordinary town once the border moves on, a pattern seen across the region’s history.</span></div>
+<button class="listen" type="button" data-play="s10" data-name="10. Yam Fortress (Kingisepp)">▶ Listen to the audio guide</button>
+<p class="cr">Photo: <a href="https://commons.wikimedia.org/wiki/File:Kingisepp._Catherine&#x27;s_Cathedral.JPG">GAlexandrova</a>, CC BY-SA 4.0</p></div></li><li class="go"><b>Next →</b> The last 20 km west, to Russia’s border on the Narva River.</li>
+<li class="stop" id="s11" data-lat="59.3753" data-lon="28.2104" data-dx="-10" data-dy="-8" data-mx="0" data-my="0" data-name="Ivangorod">
+<img src="img/r11.jpg" alt="Ivangorod Fortress" loading="lazy">
+<div class="in"><div class="meta"><span class="num">11</span>Kingisepp district · founded 1492</div>
+<h3>Ivangorod Fortress</h3><p class="d">The fortress was founded by Grand Prince Ivan III, the first sovereign of all Rus, on Maiden Hill right opposite Livonian Narva. It is one of the first regular fortress ensembles in Russia. The two fortresses, Russian and knightly, have faced each other across the river for more than 500 years.</p><p class="d">Ivangorod was taken by the Swedes, returned to Russia and taken by Peter the Great. Today the state border between Russia and Estonia runs along the Narva, and Ivangorod remains the country’s border outpost.</p>
+<div class="sig"><b>Why it matters for the region and Russia.</b> <span class="d">Ivangorod symbolises the rise of a united Russian state, which under Ivan III first reached the Baltic as one power. The route ends here: from Rurik’s Ladoga to the border of modern Russia.</span></div>
+<button class="listen" type="button" data-play="s11" data-name="11. Ivangorod Fortress">▶ Listen to the audio guide</button>
+<p class="cr">Photo: <a href="https://commons.wikimedia.org/wiki/File:Ivangorod_Fortress,_Russia_2025.jpg">Mosbatho</a>, CC BY 4.0</p></div></li>
+</ol>
+</div>
+</div></section>
+<section class="quiz band" id="quiz"><div class="wrap">
+<h2>Test yourself</h2>
+<p class="lead" style="margin-top:12px">Eight questions about the guide and the route.</p>
+<div class="q" data-a="1"><h3>1. Which town is called one of the first capitals of Rus?</h3><div class="opts"><button type="button">Vyborg</button><button type="button">Staraya Ladoga</button><button type="button">Gatchina</button><button type="button">Tikhvin</button></div><p class="ex" hidden>According to the chronicle, Rurik began to rule in Ladoga in 862.</p></div><div class="q" data-a="0"><h3>2. What did Peter the Great rename Nöteborg (Oreshek) to?</h3><div class="opts"><button type="button">Shlisselburg</button><button type="button">Kexholm</button><button type="button">Yamburg</button><button type="button">Peterhof</button></div><p class="ex" hidden>Shlisselburg means “key town”: the key to the Baltic.</p></div><div class="q" data-a="2"><h3>3. Which is the largest freshwater lake in Europe?</h3><div class="opts"><button type="button">Onega</button><button type="button">Peipus</button><button type="button">Ladoga</button><button type="button">Ilmen</button></div><p class="ex" hidden>Lake Ladoga covers about 17,900 km².</p></div><div class="q" data-a="2"><h3>4. Which town has been the region’s administrative centre since 2021?</h3><div class="opts"><button type="button">Vyborg</button><button type="button">Vsevolozhsk</button><button type="button">Gatchina</button><button type="button">Kirishi</button></div><p class="ex" hidden>Gatchina officially became the centre of the region in 2021.</p></div><div class="q" data-a="1"><h3>5. Which fortress stands opposite Estonian Narva?</h3><div class="opts"><button type="button">Koporye</button><button type="button">Ivangorod</button><button type="button">Korela</button><button type="button">Oreshek</button></div><p class="ex" hidden>Ivangorod was founded by Ivan III in 1492.</p></div><div class="q" data-a="0"><h3>6. Which is the largest Baltic port by cargo volume?</h3><div class="opts"><button type="button">Ust-Luga</button><button type="button">Primorsk</button><button type="button">Vysotsk</button><button type="button">Vyborg</button></div><p class="ex" hidden>Ust-Luga is in the Kingisepp district.</p></div><div class="q" data-a="2"><h3>7. Which composer was born in Tikhvin?</h3><div class="opts"><button type="button">Tchaikovsky</button><button type="button">Glinka</button><button type="button">Rimsky-Korsakov</button><button type="button">Mussorgsky</button></div><p class="ex" hidden>Nikolai Rimsky-Korsakov was born in Tikhvin in 1844.</p></div><div class="q" data-a="1"><h3>8. How many days did the siege of Leningrad last?</h3><div class="opts"><button type="button">500</button><button type="button">872</button><button type="button">900</button><button type="button">1000</button></div><p class="ex" hidden>From 8 September 1941 to 27 January 1944.</p></div>
+<p class="score" id="score">Answered 0 of 8</p>
+<button class="btn" type="button" id="qreset">Start again</button>
+</div></section>
+</main>
+<div class="player" id="player" role="region" aria-label="Audio guide"><button type="button" id="pp" aria-label="Pause">❚❚</button><div><div class="nm" id="pnm">Audio guide</div><div class="bar" id="pbar"><i id="pfill"></i></div></div><div class="ctl"><button type="button" id="pnext" aria-label="Next" hidden>⏭</button><button type="button" class="x" id="px" aria-label="Close">✕</button></div></div>
+<div class="lb" id="lb" role="dialog" aria-label="Photo"><div><img id="lbi" alt=""><p id="lbc"></p></div></div>
+
+<section class="src band" id="src"><div class="wrap">
+<div>
+<h2>Sources</h2>
+<ul>
+<li>Government of the Leningrad Region: <a href="https://lenobl.ru/">lenobl.ru</a></li>
+<li>Leningrad Region tourism portal: <a href="https://lentravel.ru/">lentravel.ru</a></li>
+<li>Rosstat, Petrostat: <a href="https://78.rosstat.gov.ru/">78.rosstat.gov.ru</a></li>
+<li>Leningrad Oblast: <a href="https://en.wikipedia.org/wiki/Leningrad_Oblast">Wikipedia</a></li>
+<li>Staraya Ladoga Museum-Reserve: <a href="https://www.ladogamuseum.ru/">ladogamuseum.ru</a></li>
+<li>Vyborg Castle Museum-Reserve: <a href="https://vyborgcastle.ru/">vyborgcastle.ru</a></li>
+<li>Gatchina Museum-Reserve: <a href="https://gatchinapalace.ru/">gatchinapalace.ru</a></li>
+</ul>
+</div>
+<div>
+<h2>Photos</h2>
+<p>All photos are from Wikimedia Commons under free licences. Authors and licences:</p>
+<ul>
+<li>cult.jpg — <a href="https://commons.wikimedia.org/wiki/File:Gatchina_Palace,_Southern_facade.jpg">Gatchina Palace, Southern facade.jpg</a>, Florstein, CC BY-SA 4.0</li>
+<li>eco.jpg — <a href="https://commons.wikimedia.org/wiki/File:Ust-Luga_Container_terminal_2020.jpg">Ust-Luga Container terminal 2020.jpg</a>, WeedNooon, CC BY-SA 4.0</li>
+<li>geo.jpg — <a href="https://commons.wikimedia.org/wiki/File:Закат_на_берегу_Кургальского_полуострова.jpg">Закат на берегу Кургальского полуострова.jpg</a>, SAibulatov, CC BY-SA 4.0</li>
+<li>hero.jpg — <a href="https://commons.wikimedia.org/wiki/File:Vyborg_North.jpg">Vyborg North.jpg</a>, ФГБУ «ИНФОРМАВТОДОР», CC BY 4.0</li>
+<li>hist.jpg — <a href="https://commons.wikimedia.org/wiki/File:Staraya_Ladoga._The_St._Nicholas_monastery.2.jpg">Staraya Ladoga. The St. Nicholas monastery.2.jpg</a>, Александр Байдуков, CC BY-SA 4.0</li>
+<li>people.jpg — <a href="https://commons.wikimedia.org/wiki/File:Дом_Римского-Корсакова_плюс_полковая_церковь.jpg">Дом Римского-Корсакова плюс полковая церковь.jpg</a>, Andreykokin, CC BY-SA 4.0</li>
+<li>pop.jpg — <a href="https://commons.wikimedia.org/wiki/File:Pokrovsky_Sobor_(Gatchina)_aerial1.jpg">Pokrovsky Sobor (Gatchina) aerial1.jpg</a>, SadPetzl, CC BY-SA 4.0</li>
+<li>r01.jpg — <a href="https://commons.wikimedia.org/wiki/File:The_Fortress_Of_Staraya_Ladoga._Fortress_wall.jpg">The Fortress Of Staraya Ladoga. Fortress wall.jpg</a>, Александр Байдуков, CC BY-SA 4.0</li>
+<li>r02.jpg — <a href="https://commons.wikimedia.org/wiki/File:Fortress_Oreshek.jpg">Fortress Oreshek.jpg</a>, Veikia, CC BY-SA 3.0</li>
+<li>r03.jpg — <a href="https://commons.wikimedia.org/wiki/File:Pyatachok_9.jpg">Pyatachok 9.jpg</a>, 13243546A, CC BY-SA 4.0</li>
+<li>r04.jpg — <a href="https://commons.wikimedia.org/wiki/File:4300-1._Priozersk._Korela_fortress.jpg">4300-1. Priozersk. Korela fortress.jpg</a>, GAlexandrova, CC BY-SA 4.0</li>
+<li>r05.jpg — <a href="https://commons.wikimedia.org/wiki/File:Vyborg_06-2012_Castle_06.jpg">Vyborg 06-2012 Castle 06.jpg</a>, A.Savin, CC BY-SA 3.0</li>
+<li>r06.jpg — <a href="https://commons.wikimedia.org/wiki/File:Крепость_Корона_Санкт-Анна_(Анненкрон)_о._Твердыш,_Выборг_Krepost&#x27;_Korona_Sankt-Anna_(Annenkron)_o._Tverdysh,_Vyborg_(11).jpg">Крепость Корона Санкт-Анна (Анненкрон) о. Твердыш, Выборг Krepost&#x27; Korona Sankt-Anna (Annenkron) o. Tverdysh, Vyborg (11).jpg</a>, Denis Tanaev, CC BY-SA 4.0</li>
+<li>r07.jpg — <a href="https://commons.wikimedia.org/wiki/File:Форт_Ино9.JPG">Форт Ино9.JPG</a>, Пётр Иванов, CC0</li>
+<li>r08.jpg — <a href="https://commons.wikimedia.org/wiki/File:TM-3-12,_Krasnaya_Gorka_fort_3.JPG">TM-3-12, Krasnaya Gorka fort 3.JPG</a>, Harveyqs, CC BY-SA 4.0</li>
+<li>r09.jpg — <a href="https://commons.wikimedia.org/wiki/File:Крепость_Копорье_160503.jpg">Крепость Копорье 160503.jpg</a>, Grigorius m, CC BY-SA 4.0</li>
+<li>r10.jpg — <a href="https://commons.wikimedia.org/wiki/File:Kingisepp._Catherine&#x27;s_Cathedral.JPG">Kingisepp. Catherine&#x27;s Cathedral.JPG</a>, GAlexandrova, CC BY-SA 4.0</li>
+<li>r11.jpg — <a href="https://commons.wikimedia.org/wiki/File:Ivangorod_Fortress,_Russia_2025.jpg">Ivangorod Fortress, Russia 2025.jpg</a>, Mosbatho, CC BY 4.0</li>
+<li>rel.jpg — <a href="https://commons.wikimedia.org/wiki/File:Alexander-Svirsky_Monastery_P7180485_2200.jpg">Alexander-Svirsky Monastery P7180485 2200.jpg</a>, Alexxx1979, CC BY-SA 4.0</li>
+<li>res.jpg — <a href="https://commons.wikimedia.org/wiki/File:Forests_of_Leningrad_Oblast_2020-07-04.jpg">Forests of Leningrad Oblast 2020-07-04.jpg</a>, Alexey Komarov, CC BY-SA 4.0</li>
+<li>tour.jpg — <a href="https://commons.wikimedia.org/wiki/File:Monrepo_nature_park.jpg">Monrepo nature park.jpg</a>, Krimarka, CC BY-SA 4.0</li>
+</ul>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<span>“Land of Three Waters” is a student project for the course “Foundations of Russian Statehood”, 2026.</span>
+<a href="#top" style="color:#fff">Back to top</a>
+</div></footer>
+
+<script>
+{
+const EN=document.documentElement.lang==='en';
+const T=EN?{wiki:'Read on Wikipedia',tap:'Press ▶ to turn on the sound',pause:'Pause',play:'Play',ans:'Answered ',of:' of ',ok:', correct ',res:'Result: ',r1:'. Excellent, you know the Leningrad Region!',r2:'. Good result!',r3:'. Have another look at the guide.',cities:['Vyborg','Priozersk','St Petersburg','Gatchina','Kingisepp','Kirishi','Tikhvin','Lodeynoye Pole','Boksitogorsk','Luga'],au:'audio/en/'}
+:{wiki:'Подробнее в Википедии',tap:'Нажмите ▶, чтобы включить звук',pause:'Пауза',play:'Играть',ans:'Отвечено ',of:' из ',ok:', верно ',res:'Результат: ',r1:'. Отлично, вы знаток Ленинградской области!',r2:'. Хороший результат!',r3:'. Загляните в путеводитель ещё раз.',cities:['Выборг','Приозерск','Санкт-Петербург','Гатчина','Кингисепп','Кириши','Тихвин','Лодейное Поле','Бокситогорск','Луга'],au:'audio/'};
+const K=Math.cos(60*Math.PI/180),S=100;
+const P=(lon,lat)=>[(lon-26.6)*K*S,(61.75-lat)*S];
+const stops=[...document.querySelectorAll('.stop')];
+const g=document.getElementById('mks');
+const NS='http://www.w3.org/2000/svg';
+const pts=stops.map(s=>{const p=P(+s.dataset.lon,+s.dataset.lat);return [p[0]+(+s.dataset.mx||0),p[1]+(+s.dataset.my||0)]});
+document.getElementById('line').setAttribute('d','M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join('L'));
+const mks=stops.map((s,i)=>{
+  const [x,y]=pts[i];
+  const m=document.createElementNS(NS,'g');m.setAttribute('class','mk');m.setAttribute('tabindex','0');m.setAttribute('role','button');
+  m.setAttribute('aria-label',(i+1)+'. '+s.dataset.name);
+  m.innerHTML='<circle cx="'+x+'" cy="'+y+'" r="7"/><text x="'+x+'" y="'+(y+.4)+'">'+(i+1)+'</text>';
+  const dx=+(s.dataset.dx||10),dy=+(s.dataset.dy||3);
+  const t=document.createElementNS(NS,'text');t.setAttribute('class','ml');t.setAttribute('x',x+dx);t.setAttribute('y',y+dy);
+  if(dx<0)t.setAttribute('text-anchor','end');t.textContent=s.dataset.name;
+  g.appendChild(t);g.appendChild(m);
+  const go=()=>{s.scrollIntoView({block:'start'});set(i)};
+  m.addEventListener('click',go);m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+  return m;
+});
+let cur=-1;
+let set=function(i){if(i===cur)return;cur=i;stops.forEach((s,j)=>s.classList.toggle('on',j===i));mks.forEach((m,j)=>m.classList.toggle('on',j===i));if(mks[i])g.appendChild(mks[i])}
+set(0);
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)set(stops.indexOf(e.target))})},{rootMargin:'-40% 0px -50% 0px'});
+  stops.forEach(s=>io.observe(s));
+}
+const secs=[...document.querySelectorAll('main>section,#src')];
+const links=[...document.querySelectorAll('#nav a')];
+if('IntersectionObserver' in window){
+  const io2=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})})}})},{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(s=>io2.observe(s));
+}
+{
+const pm=document.getElementById('pmap'),src=document.getElementById('map'),base=document.getElementById('pbase'),pg=document.getElementById('pmk');
+[...src.children].slice(0,6).forEach(n=>{if(n.tagName!=='path'&&n.tagName!=='rect'&&n.tagName!=='text')return;base.appendChild(n.cloneNode(true))});
+[...src.querySelectorAll('text.wl')].forEach(n=>base.appendChild(n.cloneNode(true)));
+const items=[...document.querySelectorAll('#plist li')],card=document.getElementById('pcard');
+let filt='all',sel=-1;
+const mks2=items.map((li,i)=>{const p=P(+li.dataset.lon,+li.dataset.lat);const m=document.createElementNS(NS,'g');m.setAttribute('class','pmk');m.setAttribute('tabindex','0');m.setAttribute('role','button');m.setAttribute('aria-label',li.dataset.name);
+ m.innerHTML='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5" fill="'+li.dataset.col+'"/>';const tt=document.createElementNS(NS,'title');tt.textContent=li.dataset.name;m.appendChild(tt);
+ m.addEventListener('click',()=>pick(i));m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(i)}});
+ li.querySelector('button').addEventListener('click',()=>pick(i));pg.appendChild(m);return m});
+function pick(i){sel=i;const li=items[i];card.innerHTML='';
+ const c=document.createElement('div');c.className='c';c.style.color=li.dataset.col;c.textContent=li.dataset.catn;
+ const h=document.createElement('h3');h.textContent=li.dataset.name;const p=document.createElement('p');p.textContent=li.dataset.d;
+ const a=document.createElement('a');a.href=li.dataset.w;a.textContent=T.wiki;
+ card.append(c,h,p,a);mks2.forEach((m,j)=>m.classList.toggle('on',j===i));pg.appendChild(mks2[i]);
+ items.forEach((x,j)=>x.querySelector('button').classList.toggle('on',j===i))}
+function filter(f){filt=f;document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+ items.forEach((li,i)=>{const on=f==='all'||li.dataset.cat===f;li.hidden=!on;mks2[i].classList.toggle('off',!on)});
+ if(sel<0||items[sel].hidden){const k=items.findIndex(x=>!x.hidden);if(k>=0)pick(k)}}
+document.querySelectorAll('#chips button').forEach(b=>b.addEventListener('click',()=>filter(b.dataset.f)));
+[[60.71,28.75],[61.04,30.13],[59.94,30.31],[59.57,30.12],[59.37,28.61],[59.45,32.02],[59.64,33.51],[60.73,33.55],[59.47,33.85],[58.74,29.85]].forEach(([la,lo],ci)=>{const n=T.cities[ci];const p=P(lo,la);const c=document.createElementNS(NS,'circle');c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r','1.6');c.setAttribute('fill','#93a4b3');const tx=document.createElementNS(NS,'text');tx.setAttribute('class','ml');tx.setAttribute('x',p[0]+3);tx.setAttribute('y',p[1]+7);tx.style.fill='#93a4b3';tx.style.fontSize='6px';tx.textContent=n;base.append(c,tx)});
+filter('all');
+}
+const prog=document.getElementById('prog');
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pimgs=new Set();
+if('IntersectionObserver' in window&&!red){const iop=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?pimgs.add(e.target):pimgs.delete(e.target)}));document.querySelectorAll('.sec figure img').forEach(i=>iop.observe(i))}
+let tick=false,lastP=-1;
+function onScroll(){tick=false;const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);if(Math.abs(p-lastP)>.001){lastP=p;prog.style.transform='scaleX('+p.toFixed(4)+')'}
+ if(red)return;const vh=innerHeight;pimgs.forEach(im=>{const r=im.parentNode.getBoundingClientRect();const q=(r.top+r.height/2-vh/2)/vh;im.style.transform='scale(1.15) translate3d(0,'+(q*-6).toFixed(2)+'%,0)'})}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+if('IntersectionObserver' in window&&!red){
+ const els=[...document.querySelectorAll('.sec figure,.sec .wrap>div,.ev,.stop,.q,.route .intro')];
+ const io4=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io4.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ els.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)return;el.classList.add('rv');io4.observe(el)});
+ const cnt=[...document.querySelectorAll('.facts b')];
+ const io5=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io5.unobserve(e.target);const el=e.target,txt=el.textContent,m=txt.match(/\d+(,\d+)?/);if(!m)return;const n=parseFloat(m[0].replace(',','.')),dec=m[0].includes(',')?1:0,t0=performance.now();
+  const f=now=>{const k=Math.min(1,(now-t0)/1600),v=n*(1-Math.pow(1-k,3));el.textContent=txt.replace(m[0],v.toFixed(dec).replace('.',','));if(k<1)requestAnimationFrame(f);else el.textContent=txt};requestAnimationFrame(f)}),{threshold:.6});
+ cnt.forEach(c=>io5.observe(c));
+}
+const trav=document.getElementById('trav');
+function moveTrav(i){if(!pts[i])return;trav.setAttribute('cx',pts[i][0]);trav.setAttribute('cy',pts[i][1]-11)}
+const _set=set;set=function(i){_set(i);moveTrav(i)};moveTrav(0);
+const line=document.getElementById('line');
+try{const L=line.getTotalLength();line.style.strokeDasharray=L;line.style.strokeDashoffset=L;
+ const go2=()=>{line.style.transition='stroke-dashoffset 2.6s ease-in-out';line.style.strokeDashoffset=0;setTimeout(()=>{line.style.transition='';line.style.strokeDasharray='4 3'},2700)};
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){line.style.strokeDasharray='4 3';line.style.strokeDashoffset=0}
+ else{const io3=new IntersectionObserver(es=>{if(es[0].isIntersecting){go2();io3.disconnect()}},{threshold:.4});io3.observe(document.getElementById('mapbox'))}
+}catch(e){}
+const au=new Audio();au.preload='none';
+const pl=document.getElementById('player'),pp=document.getElementById('pp'),pnm=document.getElementById('pnm'),pfill=document.getElementById('pfill'),pnext=document.getElementById('pnext');
+let curBtn=null,queue=[];
+function label(b,on){if(!b)return;b.classList.toggle('on',on);b.textContent=b.textContent.replace(/^(▶|❚❚)/,on?'❚❚':'▶')}
+function play(key,name,btn){
+  label(curBtn,false);curBtn=btn;
+  au.src=T.au+key+'.mp3';pnm.textContent=name;pl.classList.add('show');
+  au.play().then(()=>{label(btn,true);pp.textContent='❚❚'}).catch(()=>{pnm.textContent=T.tap;pp.textContent='▶'});
+  pnext.hidden=!queue.length;
+}
+document.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>{
+  if(curBtn===b&&!au.paused){au.pause();return}
+  if(curBtn===b&&au.paused&&au.src){au.play();return}
+  queue=[];play(b.dataset.play,b.dataset.name,b);
+}));
+au.addEventListener('play',()=>{pp.textContent='❚❚';pp.setAttribute('aria-label',T.pause);label(curBtn,true)});
+au.addEventListener('pause',()=>{pp.textContent='▶';pp.setAttribute('aria-label',T.play);label(curBtn,false)});
+au.addEventListener('timeupdate',()=>{pfill.style.width=(au.duration?au.currentTime/au.duration*100:0)+'%'});
+au.addEventListener('ended',()=>{label(curBtn,false);if(queue.length)nextQ();else{pl.classList.remove('show');curBtn=null}});
+pp.addEventListener('click',()=>{if(au.paused)au.play().catch(()=>{});else au.pause()});
+document.getElementById('px').addEventListener('click',()=>{au.pause();queue=[];label(curBtn,false);curBtn=null;pl.classList.remove('show')});
+document.getElementById('pbar').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();if(au.duration)au.currentTime=(e.clientX-r.left)/r.width*au.duration});
+pnext.addEventListener('click',()=>{if(queue.length)nextQ()});
+function nextQ(){const i=queue.shift();const b=stops[i].querySelector('[data-play]');stops[i].scrollIntoView({block:'start'});set(i);play(b.dataset.play,b.dataset.name,b)}
+document.getElementById('tour').addEventListener('click',()=>{queue=stops.map((s,i)=>i);nextQ()});
+const tr=document.getElementById('track');
+const step=d=>tr.scrollBy({left:d*(tr.querySelector('.ev').offsetWidth+16),behavior:'smooth'});
+document.getElementById('tlp').addEventListener('click',()=>step(-1));
+document.getElementById('tln').addEventListener('click',()=>step(1));
+const tlbar=document.getElementById('tlbar');
+const upd=()=>{const m=tr.scrollWidth-tr.clientWidth,w=tr.clientWidth/tr.scrollWidth*100;tlbar.style.width=w+'%';tlbar.style.transform='translateX('+(m?tr.scrollLeft/m*(100/w*100-100):0)+'%)'};
+tr.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+let dx=null,sl=0,moved=false;
+tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dx=e.clientX;sl=tr.scrollLeft;moved=false;tr.classList.add('drag')});
+addEventListener('pointermove',e=>{if(dx===null)return;const d=e.clientX-dx;if(Math.abs(d)>3)moved=true;tr.scrollLeft=sl-d});
+addEventListener('pointerup',()=>{if(dx===null)return;dx=null;tr.classList.remove('drag');const c=tr.querySelector('.ev').offsetWidth+16;tr.scrollTo({left:Math.round(tr.scrollLeft/c)*c,behavior:'smooth'})});
+/*kd*/tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+const qs=[...document.querySelectorAll('.q')],sc=document.getElementById('score');
+function score(){const done=qs.filter(q=>q.dataset.done),ok=done.filter(q=>q.dataset.done==='ok').length;
+ sc.textContent=done.length<qs.length?T.ans+done.length+T.of+qs.length+T.ok+ok:T.res+ok+T.of+qs.length+(ok===qs.length?T.r1:ok>=5?T.r2:T.r3)}
+qs.forEach(q=>{const bs=[...q.querySelectorAll('button')];bs.forEach((b,i)=>b.addEventListener('click',()=>{
+  if(q.dataset.done)return;const a=+q.dataset.a;bs[a].classList.add('ok');if(i!==a)b.classList.add('no');
+  bs.forEach(x=>x.disabled=true);q.dataset.done=i===a?'ok':'no';q.querySelector('.ex').hidden=false;score()}))});
+document.getElementById('qreset').addEventListener('click',()=>{qs.forEach(q=>{delete q.dataset.done;q.querySelector('.ex').hidden=true;q.querySelectorAll('button').forEach(b=>{b.disabled=false;b.className=''})});score()});
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+document.querySelectorAll('.sec figure img,.stop img').forEach(im=>im.addEventListener('click',()=>{lbi.src=im.src;lbi.alt=im.alt;lbc.textContent=im.alt;lb.classList.add('show')}));
+lb.addEventListener('click',()=>lb.classList.remove('show'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('show')});
+}
+</script>
+</body>
+</html>
