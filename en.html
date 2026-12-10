@@ -213,6 +213,8 @@ nav a.lang{border:1.5px solid var(--line);font-weight:700;margin-left:6px}
 
 /* camera + my route */
 .mapbox svg{will-change:auto}
+.sec,.tl,.eras,.nums,.places,.quiz,.src{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.hero.off .cue i,.hero.off>img{animation-play-state:paused}
 .zbtn{position:absolute;top:8px;right:8px;font:700 13px "PT Sans",sans-serif;background:rgba(7,13,20,.82);color:#fff;border:1px solid #2a4258;border-radius:20px;padding:6px 12px;min-height:34px;cursor:pointer}
 .zbtn:hover,.zbtn[aria-pressed=true]{background:var(--gold);color:#070d14}
 .myr{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 230px);background:rgba(7,13,20,.88);border:1px solid #2e9e6a;border-radius:10px;padding:6px 10px;font-size:13px;color:#e9eef2;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -752,6 +754,7 @@ document.querySelectorAll('#chips button').forEach(b=>b.addEventListener('click'
 filter('all');
 }
 const prog=document.getElementById('prog');
+if('IntersectionObserver' in window){const hr=document.querySelector('.hero');new IntersectionObserver(es=>hr.classList.toggle('off',!es[0].isIntersecting)).observe(hr)}
 const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pimgs=new Set();
 if('IntersectionObserver' in window&&!red){const iop=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?pimgs.add(e.target):pimgs.delete(e.target)}));document.querySelectorAll('.sec figure img').forEach(i=>iop.observe(i))}
@@ -800,10 +803,14 @@ function camT(i){if(full||!pts[i])return[0,0,VW,VH];
  let w=Math.max(x1-x0+pad*2,VW/2.3),h=w*VH/VW;if(y1-y0+pad*2>h){h=y1-y0+pad*2;w=h*VW/VH}
  w=Math.min(w,VW);h=Math.min(h,VH);
  return[Math.max(0,Math.min(VW-w,(x0+x1)/2-w/2)),Math.max(0,Math.min(VH-h,(y0+y1)/2-h/2)),w,h]}
-function cam(i,inst){const tg=camT(i);cancelAnimationFrame(anim);
+function cam(i,inst){const tg=camT(i);
  if(inst||red){vb=tg;drawVB();return}
- const s=vb.slice(),t0=performance.now(),D=1300;
- const st=now=>{const k=Math.min(1,(now-t0)/D),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;vb=s.map((v,j)=>v+(tg[j]-v)*e);drawVB();if(k<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)}
+ if(tg.every((v,j)=>Math.abs(v-vb[j])<.5))return;
+ const Wp=svgM.clientWidth||1,Hp=svgM.clientHeight||1,s=vb[2]/tg[2],tx=(vb[0]-tg[0])*Wp/tg[2],ty=(vb[1]-tg[1])*Hp/tg[3];
+ const tok=++anim;svgM.style.transition='none';svgM.style.transformOrigin='0 0';svgM.style.willChange='transform';
+ svgM.getBoundingClientRect();
+ svgM.style.transition='transform 1.1s cubic-bezier(.65,0,.35,1)';svgM.style.transform='translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) scale('+s.toFixed(4)+')';
+ setTimeout(()=>{if(tok!==anim)return;svgM.style.transition='none';vb=tg;drawVB();svgM.style.transform='';svgM.style.willChange=''},1120)}
 const _setC=set;set=function(i){_setC(i);if(camOn)cam(i)};
 function startCam(){if(camOn)return;camOn=true;cam(cur<0?0:cur)}
 const zb=document.createElement('button');zb.type='button';zb.className='zbtn';zb.setAttribute('aria-pressed','false');
